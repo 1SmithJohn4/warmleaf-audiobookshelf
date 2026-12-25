@@ -1,8 +1,8 @@
 <template>
-  <div v-if="!libraryItem" class="w-full h-full relative flex items-center justify-center bg-bg">
+  <div v-if="!libraryItem" class="w-full h-full relative flex items-center justify-center bg-transparent">
     <ui-loading-indicator />
   </div>
-  <div v-else id="item-page" class="w-full h-full overflow-y-auto overflow-x-hidden relative bg-bg">
+  <div v-else id="item-page" class="w-full h-full overflow-y-auto overflow-x-hidden relative bg-transparent glass-scroll-pad">
     <!-- cover -->
     <div class="w-full flex justify-center relative">
       <div style="width: 0; transform: translateX(-50vw); overflow: visible">

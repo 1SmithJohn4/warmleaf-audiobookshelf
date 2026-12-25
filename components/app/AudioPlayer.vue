@@ -7,23 +7,23 @@
       <div class="w-full h-full absolute top-0 left-0 pointer-events-none backdrop-blur-sm" style="background: var(--gradient-audio-player)" />
 
       <!-- Collapse button - minimizes player -->
-      <button type="button" class="top-4 left-4 absolute cursor-pointer h-10 w-10 rounded-full bg-primary/70 backdrop-blur-md border border-border/50 flex items-center justify-center shadow-sm active:scale-95 transition-transform" @click="collapseFullscreen">
+      <button type="button" class="liquid-glass-pill liquid-press top-4 left-4 absolute cursor-pointer h-11 w-11 rounded-full flex items-center justify-center" @click="collapseFullscreen">
         <span class="material-symbols text-3xl text-fg">keyboard_arrow_down</span>
       </button>
 
       <!-- Cast button - Chromecast toggle -->
-      <button type="button" v-show="showCastBtn" class="top-4 right-16 absolute cursor-pointer h-10 w-10 rounded-full bg-primary/70 backdrop-blur-md border border-border/50 flex items-center justify-center shadow-sm active:scale-95 transition-transform" @click="castClick">
+      <button type="button" v-show="showCastBtn" class="liquid-glass-pill liquid-press top-4 right-16 absolute cursor-pointer h-11 w-11 rounded-full flex items-center justify-center" @click="castClick">
         <span class="material-symbols text-xl text-fg" :class="{ 'text-terracotta': isCasting }">{{ isCasting ? 'cast_connected' : 'cast' }}</span>
       </button>
 
       <!-- Player options menu button -->
-      <button type="button" class="top-4 right-4 absolute cursor-pointer h-10 w-10 rounded-full bg-primary/70 backdrop-blur-md border border-border/50 flex items-center justify-center shadow-sm active:scale-95 transition-transform" @click="showMoreMenuDialog = true">
+      <button type="button" class="liquid-glass-pill liquid-press top-4 right-4 absolute cursor-pointer h-11 w-11 rounded-full flex items-center justify-center" @click="showMoreMenuDialog = true">
         <span class="material-symbols text-2xl text-fg">more_vert</span>
       </button>
 
       <!-- Playback method indicator (Direct/Local/Transcode) -->
       <div class="top-5 absolute left-0 right-0 mx-auto flex justify-center pointer-events-none z-50">
-        <span class="px-3 py-1 rounded-full bg-primary/75 backdrop-blur-md border border-border/50 text-fg-muted uppercase tracking-widest font-semibold shadow-sm" style="font-size: 10px">
+        <span class="liquid-glass-pill px-3.5 py-1.5 rounded-full text-fg-muted uppercase tracking-widest font-semibold" style="font-size: 10px">
           {{ isDirectPlayMethod ? $strings.LabelPlaybackDirect : isLocalPlayMethod ? $strings.LabelPlaybackLocal : $strings.LabelPlaybackTranscode }}
         </span>
       </div>
@@ -46,7 +46,7 @@
     </div>
 
     <!-- Book cover wrapper  -->
-    <div class="cover-wrapper absolute z-30 pointer-events-auto" :class="showFullscreen ? 'shadow-2xl' : 'shadow-sm'" @click="clickContainer">
+    <div class="cover-wrapper absolute z-30 pointer-events-auto" :class="showFullscreen ? 'shadow-2xl' : 'shadow-md'" @click="clickContainer">
       <div class="w-full h-full flex justify-center">
         <covers-book-cover v-if="libraryItem || localLibraryItemCoverSrc" ref="cover" :library-item="libraryItem" :download-cover="localLibraryItemCoverSrc" :width="bookCoverWidth" :book-cover-aspect-ratio="bookCoverAspectRatio" raw @imageLoaded="coverImageLoaded" />
       </div>
@@ -65,33 +65,32 @@
       <p class="author-text text-fg-muted truncate">{{ authorName }}</p>
     </div>
 
-    <div id="playerContent" class="playerContainer w-full z-20 absolute bottom-0 left-0 right-0 p-2 pointer-events-auto transition-all" :class="showFullscreen ? '' : 'border-t border-border/80'" :style="{ backgroundColor: showFullscreen ? '' : '' }" @click="clickContainer">
+    <div id="playerContent" class="playerContainer z-20 absolute pointer-events-auto transition-all" :class="showFullscreen ? 'w-full bottom-0 left-0 right-0 p-2' : 'liquid-glass-dock mini-player-capsule'" @click="clickContainer">
       <!-- Top controls bar - fullscreen only: bookmarks, speed, sleep timer, chapters -->
       <div v-if="showFullscreen" class="absolute bottom-4 left-0 right-0 w-full pb-3 pt-2 mx-auto px-6" style="max-width: 414px">
-        <div class="flex items-center justify-between pointer-events-auto bg-primary/70 backdrop-blur-md border border-border/60 rounded-2xl px-4 py-2 shadow-sm">
-          <button v-if="!isPodcast && serverLibraryItemId && socketConnected" type="button" class="h-10 w-10 rounded-xl flex items-center justify-center hover:bg-secondary transition-colors" :class="bookmarks.length ? 'text-terracotta' : 'text-fg-muted'" @click="$emit('showBookmarks')">
+        <div class="liquid-glass-dock flex items-center justify-between pointer-events-auto rounded-[24px] px-4 py-2">
+          <button v-if="!isPodcast && serverLibraryItemId && socketConnected" type="button" class="liquid-press h-10 w-10 rounded-xl flex items-center justify-center hover:bg-secondary/60 transition-colors" :class="bookmarks.length ? 'text-terracotta' : 'text-fg-muted'" @click="$emit('showBookmarks')">
             <span class="material-symbols text-2xl" :class="{ fill: bookmarks.length }">bookmark</span>
           </button>
           <span v-else class="h-10 w-10 inline-block opacity-0"></span>
 
-          <button type="button" class="px-3 py-1.5 rounded-xl bg-secondary hover:bg-bg-hover font-mono text-sm font-semibold text-fg transition-colors" @click="$emit('selectPlaybackSpeed')">{{ currentPlaybackRate }}x</button>
+          <button type="button" class="liquid-press px-3.5 py-1.5 rounded-xl bg-fg/5 hover:bg-fg/10 font-mono text-sm font-semibold text-fg transition-colors" @click="$emit('selectPlaybackSpeed')">{{ currentPlaybackRate }}x</button>
 
-          <button v-if="!sleepTimerRunning" type="button" class="h-10 w-10 rounded-xl flex items-center justify-center text-fg-muted hover:bg-secondary transition-colors" @click.stop="$emit('showSleepTimer')">
+          <button v-if="!sleepTimerRunning" type="button" class="liquid-press h-10 w-10 rounded-xl flex items-center justify-center text-fg-muted hover:bg-secondary/60 transition-colors" @click.stop="$emit('showSleepTimer')">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
           </button>
-          <button v-else type="button" class="px-3 py-1.5 rounded-xl bg-sage/15 text-sage font-mono text-sm font-semibold flex items-center gap-1" @click.stop="$emit('showSleepTimer')">
+          <button v-else type="button" class="liquid-press px-3 py-1.5 rounded-xl bg-sage/15 text-sage font-mono text-sm font-semibold flex items-center gap-1.5" @click.stop="$emit('showSleepTimer')">
             <span class="inline-block w-1.5 h-1.5 rounded-full bg-sage animate-pulse"></span>
             {{ sleepTimeRemainingPretty }}
           </button>
 
-          <button type="button" class="h-10 w-10 rounded-xl flex items-center justify-center hover:bg-secondary transition-colors" :class="chapters.length ? 'text-fg' : 'text-fg-muted opacity-40'" @click="clickChaptersBtn">
+          <button type="button" class="liquid-press h-10 w-10 rounded-xl flex items-center justify-center hover:bg-secondary/60 transition-colors" :class="chapters.length ? 'text-fg' : 'text-fg-muted opacity-40'" @click="clickChaptersBtn">
             <span class="material-symbols text-2xl">format_list_bulleted</span>
           </button>
         </div>
       </div>
-      <div v-else class="w-full h-full absolute top-0 left-0 pointer-events-none" style="background: var(--gradient-minimized-audio-player)" />
 
       <!-- Playback controls - jump buttons, play/pause, chapter navigation -->
       <div id="playerControls" class="absolute right-0 bottom-0 mx-auto" style="max-width: 414px">
@@ -135,6 +134,8 @@
     <modals-chapters-modal v-model="showChapterModal" :current-chapter="currentChapter" :chapters="chapters" :playback-rate="currentPlaybackRate" @select="selectChapter" />
     <!-- More menu dialog - player settings and options -->
     <modals-dialog v-model="showMoreMenuDialog" :items="menuItems" width="80vw" @action="clickMenuAction" />
+    <!-- Skip Intro / Outro modal -->
+    <modals-skip-intro-outro-modal v-model="showSkipModal" :item-key="skipItemKey" @saved="loadSkipSettings" />
   </div>
 </template>
 
@@ -192,6 +193,14 @@ export default {
       draggingCurrentTime: 0,
       syncStatus: 0,
       showMoreMenuDialog: false,
+      showSkipModal: false,
+      skipSettings: {
+        enabled: false,
+        introSeconds: 0,
+        outroSeconds: 0
+      },
+      lastSkippedIntroKey: null,
+      lastSkippedOutroKey: null,
       coverRgb: 'rgb(55, 56, 56)',
       coverBgIsLight: false,
       titleMarquee: null,
@@ -215,6 +224,15 @@ export default {
     theme() {
       return document.documentElement.dataset.theme || 'dark'
     },
+    skipItemKey() {
+      return this.playbackSession?.libraryItemId || this.playbackSession?.localLibraryItem?.id || ''
+    },
+    skipMenuLabel() {
+      if (!this.skipSettings.enabled || (!this.skipSettings.introSeconds && !this.skipSettings.outroSeconds)) {
+        return '跳过片头/片尾（未开启）'
+      }
+      return `跳过片头 ${this.skipSettings.introSeconds}s / 片尾 ${this.skipSettings.outroSeconds}s`
+    },
     menuItems() {
       const items = []
       // TODO: Implement on iOS
@@ -228,6 +246,11 @@ export default {
 
       items.push(
         ...[
+          {
+            text: this.skipMenuLabel,
+            value: 'skip_intro_outro',
+            icon: 'fast_forward'
+          },
           {
             text: this.$strings.LabelTotalTrack,
             value: 'total_track',
@@ -697,6 +720,7 @@ export default {
         this.currentTime = Number(data.value.toFixed(2))
         this.bufferedTime = Number(data.bufferedTime.toFixed(2))
         this.timeupdate()
+        this.checkSkipIntroOutro()
       }, 1000)
     },
     stopPlayInterval() {
@@ -778,6 +802,8 @@ export default {
         if (action === 'history') {
           this.$router.push(`/media/${this.mediaId}/history?title=${this.title}`)
           this.showFullscreen = false
+        } else if (action === 'skip_intro_outro') {
+          this.showSkipModal = true
         } else if (action === 'scale_elapsed_time') {
           this.playerSettings.scaleElapsedTimeBySpeed = !this.playerSettings.scaleElapsedTimeBySpeed
           this.updateTimestamp()
@@ -851,6 +877,59 @@ export default {
         this.playerSettings.scaleElapsedTimeBySpeed = !!savedPlayerSettings.scaleElapsedTimeBySpeed
       }
     },
+    async loadSkipSettings() {
+      const globalSettings = await this.$localStore.getSkipSettings()
+      if (this.skipItemKey) {
+        const itemSettings = await this.$localStore.getItemSkipSettings(this.skipItemKey)
+        if (itemSettings) {
+          this.skipSettings = { ...itemSettings }
+          return
+        }
+      }
+      this.skipSettings = { ...globalSettings }
+    },
+    checkSkipIntroOutro() {
+      if (!this.isPlaying || !this.skipSettings?.enabled || this.isDraggingCursor || this.seekLoading || this.isLoading) return
+      const intro = Math.max(0, Number(this.skipSettings.introSeconds) || 0)
+      const outro = Math.max(0, Number(this.skipSettings.outroSeconds) || 0)
+      if (!intro && !outro) return
+
+      const chapter = this.currentChapter
+      const start = chapter ? Number(chapter.start) : 0
+      const end = chapter ? Number(chapter.end) : Number(this.totalDuration)
+      if (!end || end <= start) return
+
+      const segKey = `${this.skipItemKey || 'item'}_${chapter ? chapter.id : 'full'}`
+      const segDuration = end - start
+      const offset = this.currentTime - start
+      const remaining = end - this.currentTime
+
+      // Skip Intro: only when segment is clearly longer than intro + outro
+      if (intro > 0 && segDuration > intro + outro + 5 && offset >= 0 && offset < intro - 0.8 && this.lastSkippedIntroKey !== segKey) {
+        this.lastSkippedIntroKey = segKey
+        this.seek(start + intro)
+        this.$toast.info(`已跳过片头 ${intro}s`)
+        return
+      }
+
+      // Skip Outro: jump to next chapter (+ intro) or pause at end
+      if (outro > 0 && segDuration > intro + outro + 5 && remaining > 0 && remaining <= outro && this.lastSkippedOutroKey !== segKey) {
+        this.lastSkippedOutroKey = segKey
+        if (this.nextChapter) {
+          const nextStart = Number(this.nextChapter.start)
+          const nextDur = Number(this.nextChapter.end) - nextStart
+          const targetIntro = intro > 0 && nextDur > intro + outro + 5 ? intro : 0
+          if (targetIntro > 0) {
+            this.lastSkippedIntroKey = `${this.skipItemKey || 'item'}_${this.nextChapter.id}`
+          }
+          this.seek(nextStart + targetIntro)
+          this.$toast.info(`已跳过片尾 ${outro}s`)
+        } else {
+          this.pause()
+          this.$toast.info(`已跳过片尾 ${outro}s`)
+        }
+      }
+    },
     savePlayerSettings() {
       return this.$localStore.setPlayerSettings({ ...this.playerSettings })
     },
@@ -894,6 +973,9 @@ export default {
       this.isEnded = false
       this.isLoading = true
       this.syncStatus = 0
+      this.lastSkippedIntroKey = null
+      this.lastSkippedOutroKey = null
+      this.loadSkipSettings()
       this.$store.commit('setPlaybackSession', this.playbackSession)
 
       // Set track width
@@ -1053,7 +1135,18 @@ export default {
 }
 
 .playerContainer {
-  height: 120px;
+  height: 92px;
+}
+.mini-player-capsule {
+  left: 14px;
+  right: 14px;
+  bottom: max(84px, calc(env(safe-area-inset-bottom) + 76px));
+  max-width: 28rem;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 26px;
+  overflow: hidden;
+  padding: 8px;
 }
 .fullscreen .playerContainer {
   height: 200px;
@@ -1065,31 +1158,39 @@ export default {
   }
 }
 #playerContent {
-  box-shadow: 0 -8px 24px -10px rgba(41, 31, 24, 0.14);
+  box-shadow: var(--glass-highlight), 0 14px 34px -10px rgba(41, 31, 24, 0.24);
 }
 .fullscreen #playerContent {
   box-shadow: none;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
 }
 
 #playerTrack {
   transition: all 0.15s cubic-bezier(0.39, 0.575, 0.565, 1);
   transition-property: margin;
-  bottom: 35px;
+  bottom: 10px;
   max-width: 100%;
+  padding-left: 18px;
+  padding-right: 18px;
 }
 .fullscreen #playerTrack {
   bottom: unset;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 .cover-wrapper {
-  bottom: 68px;
-  left: 24px;
+  bottom: max(120px, calc(env(safe-area-inset-bottom) + 112px));
+  left: 28px;
   height: var(--cover-image-height-collapsed);
   width: var(--cover-image-width-collapsed);
-  transition: all 0.25s cubic-bezier(0.39, 0.575, 0.565, 1);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
   transition-property: left, bottom, width, height;
   transform-origin: left bottom;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
 }
 @media (orientation: landscape) {
@@ -1132,13 +1233,13 @@ export default {
   }
 }
 .title-author-texts {
-  transition: all 0.15s cubic-bezier(0.39, 0.575, 0.565, 1);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   transition-property: left, bottom, width, height;
   transform-origin: left bottom;
 
   width: var(--title-author-width-collapsed);
-  bottom: 76px;
-  left: var(--title-author-left-offset-collapsed);
+  bottom: max(126px, calc(env(safe-area-inset-bottom) + 118px));
+  left: calc(var(--title-author-left-offset-collapsed) + 6px);
   text-align: left;
 }
 .title-author-texts .title-text {
@@ -1180,11 +1281,11 @@ export default {
 }
 
 #playerControls {
-  transition: all 0.15s cubic-bezier(0.39, 0.575, 0.565, 1);
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   transition-property: width, bottom;
-  width: 128px;
-  padding-right: 24px;
-  bottom: 70px;
+  width: 120px;
+  padding-right: 12px;
+  bottom: 36px;
 }
 #playerControls .jump-icon {
   transition: all 0.15s cubic-bezier(0.39, 0.575, 0.565, 1);

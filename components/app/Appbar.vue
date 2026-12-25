@@ -1,42 +1,43 @@
 <template>
-  <div class="w-full h-16 bg-primary/95 backdrop-blur-md relative z-20 border-b border-border/70">
-    <div id="appbar" class="w-full h-full flex items-center px-3 gap-1.5">
-      <nuxt-link v-show="!showBack" to="/" class="mr-1.5 flex items-center justify-center rounded-xl p-1 active:scale-95 transition-transform">
-        <img src="/Logo.png" class="h-9 w-9 rounded-lg shadow-sm" />
-      </nuxt-link>
-      <a v-if="showBack" @click="back" aria-label="Back" class="rounded-full h-10 w-10 flex items-center justify-center mr-1 cursor-pointer bg-secondary/70 hover:bg-bg-hover active:scale-95 transition-all">
-        <span class="material-symbols text-2xl text-fg">arrow_back</span>
-      </a>
-      <div v-if="user && currentLibrary" class="min-w-0">
-        <button type="button" aria-label="Show library modal" class="pl-2.5 pr-3 py-1.5 bg-secondary hover:bg-bg-hover border border-border/70 rounded-full flex items-center gap-1.5 transition-colors active:scale-95" @click="clickShowLibraryModal">
-          <ui-library-icon :icon="currentLibraryIcon" :size="4" font-size="sm" class="text-terracotta" />
-          <p class="text-sm font-semibold leading-none max-w-28 truncate text-fg">{{ currentLibraryName }}</p>
-          <span class="material-symbols text-base leading-none text-fg-muted">expand_more</span>
+  <header class="fixed left-0 right-0 z-30 px-3 pt-2.5 pointer-events-none" :style="{ top: 'env(safe-area-inset-top)' }">
+    <div id="appbar" class="w-full h-12 flex items-center gap-2 max-w-2xl mx-auto">
+      <!-- Left Glass Cluster: Logo/Back + Library Switcher -->
+      <div class="flex items-center gap-1.5 pointer-events-auto min-w-0">
+        <nuxt-link v-show="!showBack" to="/" class="liquid-glass-pill liquid-press h-11 w-11 rounded-full flex items-center justify-center shrink-0">
+          <img src="/Logo.png" class="h-7 w-7 rounded-lg" />
+        </nuxt-link>
+        <button v-if="showBack" type="button" @click="back" aria-label="Back" class="liquid-glass-pill liquid-press h-11 w-11 rounded-full flex items-center justify-center shrink-0 cursor-pointer">
+          <span class="material-symbols text-2xl text-fg">arrow_back</span>
         </button>
-      </div>
 
-      <widgets-connection-indicator />
+        <button v-if="user && currentLibrary" type="button" aria-label="Show library modal" class="liquid-glass-pill liquid-press h-11 pl-3 pr-3.5 rounded-full flex items-center gap-1.5 min-w-0" @click="clickShowLibraryModal">
+          <ui-library-icon :icon="currentLibraryIcon" :size="4" font-size="sm" class="text-terracotta shrink-0" />
+          <p class="text-sm font-semibold leading-none max-w-28 truncate text-fg">{{ currentLibraryName }}</p>
+          <span class="material-symbols text-base leading-none text-fg-muted shrink-0">expand_more</span>
+        </button>
+
+        <widgets-connection-indicator />
+      </div>
 
       <div class="flex-grow" />
 
-      <widgets-download-progress-indicator class="mr-1" />
+      <!-- Right Glass Cluster: Downloads + Cast + Profile/Drawer -->
+      <div class="flex items-center gap-1.5 pointer-events-auto shrink-0">
+        <widgets-download-progress-indicator />
 
-      <!-- Must be connected to a server to cast, only supports media items on server -->
-      <button type="button" aria-label="Cast" v-show="isCastAvailable && user" class="h-10 w-10 rounded-full cursor-pointer flex items-center justify-center hover:bg-secondary active:scale-95 transition-all text-fg-muted" @click="castClick">
-        <span class="material-symbols text-xl leading-none" :class="isCasting ? 'text-terracotta' : ''">
-          {{ isCasting ? 'cast_connected' : 'cast' }}
-        </span>
-      </button>
+        <button type="button" aria-label="Cast" v-show="isCastAvailable && user" class="liquid-glass-pill liquid-press h-11 w-11 rounded-full cursor-pointer flex items-center justify-center text-fg" @click="castClick">
+          <span class="material-symbols text-xl leading-none" :class="isCasting ? 'text-terracotta' : ''">
+            {{ isCasting ? 'cast_connected' : 'cast' }}
+          </span>
+        </button>
 
-      <nuxt-link v-if="user" class="flex items-center justify-center h-10 w-10 rounded-full hover:bg-secondary active:scale-95 transition-all text-fg" to="/search" aria-label="Search">
-        <span class="material-symbols text-2xl leading-none">search</span>
-      </nuxt-link>
-
-      <button type="button" aria-label="Toggle side drawer" class="h-10 w-10 rounded-full flex items-center justify-center hover:bg-secondary active:scale-95 transition-all text-fg" @click="clickShowSideDrawer">
-        <span class="material-symbols text-2xl leading-none">menu</span>
-      </button>
+        <button type="button" aria-label="Toggle side drawer" class="liquid-glass-pill liquid-press h-11 w-11 rounded-full flex items-center justify-center text-fg" @click="clickShowSideDrawer">
+          <span v-if="user" class="h-7 w-7 rounded-full bg-terracotta text-white flex items-center justify-center font-serif text-xs font-semibold">{{ (username || 'U').charAt(0).toUpperCase() }}</span>
+          <span v-else class="material-symbols text-2xl leading-none">menu</span>
+        </button>
+      </div>
     </div>
-  </div>
+  </header>
 </template>
 
 <script>

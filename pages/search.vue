@@ -1,9 +1,11 @@
 <template>
-  <div class="w-full h-full">
-    <div class="px-4 py-6">
-      <ui-text-input ref="input" v-model="search" @input="updateSearch" borderless :placeholder="$strings.ButtonSearch" bg="white bg-opacity-10" rounded="md" prepend-icon="search" text-size="base" clearable class="w-full text-lg" />
+  <div class="w-full h-full overflow-y-auto glass-scroll-pad">
+    <div class="px-4 pt-1 pb-4">
+      <div class="liquid-glass rounded-2xl px-2 py-1">
+        <ui-text-input ref="input" v-model="search" @input="updateSearch" borderless :placeholder="$strings.ButtonSearch" bg="transparent" rounded="xl" prepend-icon="search" text-size="base" clearable class="w-full text-base" />
+      </div>
     </div>
-    <div class="w-full overflow-x-hidden overflow-y-auto search-content px-4" @click.stop>
+    <div class="w-full overflow-x-hidden search-content px-4" @click.stop>
       <div v-show="isFetching" class="w-full py-8 flex justify-center">
         <p class="text-lg text-fg-muted">{{ $strings.MessageFetching }}</p>
       </div>

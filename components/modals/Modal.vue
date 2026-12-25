@@ -1,12 +1,10 @@
 <template>
-  <div ref="wrapper" class="modal modal-bg w-full h-full max-h-screen fixed top-0 left-0 bg-[#291f18]/65 backdrop-blur-sm flex items-center justify-center z-50 opacity-0">
-    <div class="absolute top-0 left-0 w-full h-36 bg-gradient-to-b from-[#291f18]/75 to-transparent pointer-events-none" />
-
-    <button type="button" class="absolute z-40 top-9 right-4 h-10 w-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer text-white transition-colors" @click="show = false">
+  <div ref="wrapper" class="modal modal-bg w-full h-full max-h-screen fixed top-0 left-0 bg-[#291f18]/45 backdrop-blur-md flex items-end justify-center z-50 opacity-0 transition-opacity duration-200">
+    <button type="button" class="liquid-press absolute z-40 top-10 right-4 h-10 w-10 rounded-full bg-white/20 backdrop-blur-md hover:bg-white/30 flex items-center justify-center cursor-pointer text-white transition-colors" @click="show = false">
       <span class="material-symbols text-2xl">close</span>
     </button>
     <slot name="outer" />
-    <div ref="content" style="min-height: 200px" class="relative text-fg max-h-screen" :style="{ height: modalHeight, width: modalWidth, maxWidth: maxWidth }" v-click-outside="clickBg">
+    <div ref="content" style="min-height: 180px" class="relative text-fg max-h-screen w-full" :style="{ height: modalHeight, maxWidth: '520px' }" v-click-outside="clickBg">
       <slot />
     </div>
   </div>
@@ -81,14 +79,14 @@ export default {
 
       document.body.appendChild(this.el)
       setTimeout(() => {
-        this.content.style.transform = 'scale(1)'
+        this.content.style.transform = 'translateY(0)'
       }, 10)
       document.documentElement.classList.add('modal-open')
     },
     setHide() {
       this.$store.commit('globals/setIsModalOpen', false)
 
-      this.content.style.transform = 'scale(0)'
+      this.content.style.transform = 'translateY(100%)'
       this.el.remove()
       document.documentElement.classList.remove('modal-open')
     },
@@ -101,8 +99,8 @@ export default {
     this.$eventBus.$on('close-modal', this.closeModalEvt)
     this.el = this.$refs.wrapper
     this.content = this.$refs.content
-    this.content.style.transform = 'scale(0)'
-    this.content.style.transition = 'transform 0.25s cubic-bezier(0.16, 1, 0.3, 1)'
+    this.content.style.transform = 'translateY(100%)'
+    this.content.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1)'
     this.el.style.opacity = 1
     this.el.remove()
   },

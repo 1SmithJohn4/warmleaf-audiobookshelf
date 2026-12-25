@@ -1,7 +1,7 @@
 <template>
   <div class="fixed top-0 left-0 right-0 layout-wrapper w-full z-50 overflow-hidden pointer-events-none">
-    <div class="absolute top-0 left-0 w-full h-full bg-[#291f18] transition-opacity duration-250" :class="show ? 'bg-opacity-40 backdrop-blur-[2px] pointer-events-auto' : 'bg-opacity-0'" @click="clickBackground" />
-    <div class="absolute top-0 right-0 w-72 h-full bg-primary border-l border-border shadow-2xl transform transition-transform duration-250 ease-out flex flex-col pointer-events-auto" :class="show ? '' : 'translate-x-72'" @click.stop>
+    <div class="absolute top-0 left-0 w-full h-full bg-[#291f18] transition-opacity duration-250" :class="show ? 'bg-opacity-30 backdrop-blur-[3px] pointer-events-auto' : 'bg-opacity-0'" @click="clickBackground" />
+    <div class="liquid-glass-strong absolute top-0 right-0 w-72 h-full transform transition-transform duration-300 ease-out flex flex-col pointer-events-auto rounded-l-[32px]" :class="show ? '' : 'translate-x-72'" @click.stop>
       <!-- User header card -->
       <div class="px-5 pt-7 pb-5 border-b border-border/70">
         <div v-if="user" class="flex items-center gap-3">

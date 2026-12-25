@@ -159,6 +159,72 @@ class LocalStorage {
       return null
     }
   }
+
+  async getSkipSettings() {
+    try {
+      const obj = (await Preferences.get({ key: 'skipIntroOutroSettings' })) || {}
+      if (!obj.value) return { enabled: false, introSeconds: 0, outroSeconds: 0 }
+      const parsed = JSON.parse(obj.value)
+      return {
+        enabled: !!parsed.enabled,
+        introSeconds: Math.max(0, Number(parsed.introSeconds) || 0),
+        outroSeconds: Math.max(0, Number(parsed.outroSeconds) || 0)
+      }
+    } catch (error) {
+      console.error('[LocalStorage] Failed to get skip settings', error)
+      return { enabled: false, introSeconds: 0, outroSeconds: 0 }
+    }
+  }
+
+  async setSkipSettings(settings) {
+    try {
+      const payload = {
+        enabled: !!settings.enabled,
+        introSeconds: Math.max(0, Math.round(Number(settings.introSeconds) || 0)),
+        outroSeconds: Math.max(0, Math.round(Number(settings.outroSeconds) || 0))
+      }
+      await Preferences.set({ key: 'skipIntroOutroSettings', value: JSON.stringify(payload) })
+      console.log('[LocalStorage] Set skip settings', payload)
+    } catch (error) {
+      console.error('[LocalStorage] Failed to set skip settings', error)
+    }
+  }
+
+  async getItemSkipSettings(itemKey) {
+    if (!itemKey) return null
+    try {
+      const obj = (await Preferences.get({ key: `skipIntroOutroItem_${itemKey}` })) || {}
+      if (!obj.value) return null
+      const parsed = JSON.parse(obj.value)
+      return {
+        enabled: !!parsed.enabled,
+        introSeconds: Math.max(0, Number(parsed.introSeconds) || 0),
+        outroSeconds: Math.max(0, Number(parsed.outroSeconds) || 0)
+      }
+    } catch (error) {
+      console.error('[LocalStorage] Failed to get item skip settings', error)
+      return null
+    }
+  }
+
+  async setItemSkipSettings(itemKey, settings) {
+    if (!itemKey) return
+    try {
+      if (!settings) {
+        await Preferences.remove({ key: `skipIntroOutroItem_${itemKey}` })
+        return
+      }
+      const payload = {
+        enabled: !!settings.enabled,
+        introSeconds: Math.max(0, Math.round(Number(settings.introSeconds) || 0)),
+        outroSeconds: Math.max(0, Math.round(Number(settings.outroSeconds) || 0))
+      }
+      await Preferences.set({ key: `skipIntroOutroItem_${itemKey}`, value: JSON.stringify(payload) })
+      console.log('[LocalStorage] Set item skip settings', itemKey, payload)
+    } catch (error) {
+      console.error('[LocalStorage] Failed to set item skip settings', error)
+    }
+  }
 }
 
 

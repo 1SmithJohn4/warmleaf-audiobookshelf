@@ -1,8 +1,7 @@
 <template>
-  <div class="w-full h-full">
-    <home-bookshelf-nav-bar />
-    <home-bookshelf-toolbar v-show="!hideToolbar" />
-    <div id="bookshelf-wrapper" class="main-content overflow-y-auto overflow-x-hidden relative" :class="hideToolbar ? 'no-toolbar' : ''">
+  <div class="w-full h-full relative">
+    <div id="bookshelf-wrapper" class="main-content w-full h-full overflow-y-auto overflow-x-hidden relative glass-scroll-pad">
+      <home-bookshelf-toolbar v-show="!hideToolbar" />
       <nuxt-child />
     </div>
   </div>
@@ -32,14 +31,9 @@ export default {
 
 <style>
 .main-content {
-  height: calc(100% - 96px);
-  max-height: calc(100% - 96px);
-  min-height: calc(100% - 96px);
+  height: 100%;
+  max-height: 100%;
+  min-height: 100%;
   max-width: 100vw;
-}
-.main-content.no-toolbar {
-  height: calc(100% - 52px);
-  max-height: calc(100% - 52px);
-  min-height: calc(100% - 52px);
 }
 </style>

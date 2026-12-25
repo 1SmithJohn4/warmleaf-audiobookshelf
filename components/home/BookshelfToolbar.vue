@@ -1,26 +1,28 @@
 <template>
-  <div class="w-full h-11 bg-bg relative z-20 px-3">
-    <div id="bookshelf-toolbar" class="w-full h-full z-20 flex items-center border-b border-border/50">
+  <div class="w-full relative z-20 px-3 pt-1 pb-2">
+    <div id="bookshelf-toolbar" class="liquid-glass rounded-2xl w-full h-11 px-3 flex items-center gap-1.5">
       <div class="flex items-center w-full text-sm gap-1">
-        <p v-show="!selectedSeriesName" class="font-serif font-semibold text-fg text-sm tracking-wide">{{ $formatNumber(totalEntities) }} {{ entityTitle }}</p>
+        <p v-show="!selectedSeriesName" class="font-serif font-semibold text-fg text-sm tracking-wide truncate">{{ $formatNumber(totalEntities) }} {{ entityTitle }}</p>
         <p v-show="selectedSeriesName" class="font-serif font-semibold text-fg text-sm truncate">{{ selectedSeriesName }} <span class="text-fg-muted font-sans font-normal">({{ $formatNumber(totalEntities) }})</span></p>
         <div class="flex-grow" />
-        <button v-if="page == 'library' || seriesBookPage" type="button" class="h-8 w-8 rounded-full flex items-center justify-center text-fg-muted hover:bg-secondary hover:text-fg transition-colors" @click="changeView">
+        <nuxt-link v-if="!isPodcast && page === 'library'" to="/bookshelf/collections" class="liquid-press px-2 py-1 rounded-lg text-[11px] font-medium text-fg-muted hover:text-fg hover:bg-secondary/60 whitespace-nowrap">合集</nuxt-link>
+        <nuxt-link v-if="!isPodcast && page === 'library'" to="/bookshelf/authors" class="liquid-press px-2 py-1 rounded-lg text-[11px] font-medium text-fg-muted hover:text-fg hover:bg-secondary/60 whitespace-nowrap">作者</nuxt-link>
+        <button v-if="page == 'library' || seriesBookPage" type="button" class="liquid-press h-8 w-8 rounded-full flex items-center justify-center text-fg-muted hover:bg-secondary/70 hover:text-fg transition-colors" @click="changeView">
           <span class="material-symbols text-xl">{{ !bookshelfListView ? 'view_list' : 'grid_view' }}</span>
         </button>
         <template v-if="page === 'library'">
-          <button type="button" class="relative h-8 w-8 rounded-full flex items-center justify-center transition-colors" :class="hasFilters ? 'bg-terracotta-soft text-terracotta' : 'text-fg-muted hover:bg-secondary hover:text-fg'" @click="showFilterModal = true">
+          <button type="button" class="liquid-press relative h-8 w-8 rounded-full flex items-center justify-center transition-colors" :class="hasFilters ? 'bg-terracotta-soft text-terracotta' : 'text-fg-muted hover:bg-secondary/70 hover:text-fg'" @click="showFilterModal = true">
             <span class="material-symbols text-xl">filter_alt</span>
             <div v-show="hasFilters" class="absolute top-1 right-1 w-2 h-2 rounded-full bg-terracotta shadow-sm pointer-events-none" />
           </button>
-          <button type="button" class="h-8 w-8 rounded-full flex items-center justify-center text-fg-muted hover:bg-secondary hover:text-fg transition-colors" @click="showSortModal = true">
+          <button type="button" class="liquid-press h-8 w-8 rounded-full flex items-center justify-center text-fg-muted hover:bg-secondary/70 hover:text-fg transition-colors" @click="showSortModal = true">
             <span class="material-symbols text-xl">sort</span>
           </button>
         </template>
-        <button v-if="seriesBookPage" type="button" class="h-8 w-8 rounded-full flex items-center justify-center text-fg-muted hover:bg-secondary hover:text-fg transition-colors" @click="downloadSeries">
+        <button v-if="seriesBookPage" type="button" class="liquid-press h-8 w-8 rounded-full flex items-center justify-center text-fg-muted hover:bg-secondary/70 hover:text-fg transition-colors" @click="downloadSeries">
           <span class="material-symbols text-xl">download</span>
         </button>
-        <button v-if="(page == 'library' && isBookLibrary) || seriesBookPage" type="button" class="h-8 w-8 rounded-full flex items-center justify-center text-fg-muted hover:bg-secondary hover:text-fg transition-colors" @click="showMoreMenuDialog = true">
+        <button v-if="(page == 'library' && isBookLibrary) || seriesBookPage" type="button" class="liquid-press h-8 w-8 rounded-full flex items-center justify-center text-fg-muted hover:bg-secondary/70 hover:text-fg transition-colors" @click="showMoreMenuDialog = true">
           <span class="material-symbols text-xl">more_vert</span>
         </button>
       </div>

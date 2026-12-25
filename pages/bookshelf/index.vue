@@ -9,10 +9,10 @@
       <p class="text-xs text-fg-muted">{{ $strings.MessageLoadingServerData }}</p>
     </div>
 
-    <!-- Editorial Hero: Continue Listening -->
-    <div v-if="heroItem" class="px-4 pt-4 pb-1">
-      <div class="warm-card rounded-3xl p-4 flex items-center gap-4 relative overflow-hidden cursor-pointer active:scale-[0.99] transition-transform" @click="openHeroItem">
-        <div class="shrink-0 w-20 h-20 rounded-2xl overflow-hidden shadow-md border border-border/50 bg-secondary">
+    <!-- Editorial Hero: Continue Listening (Liquid Glass) -->
+    <div v-if="heroItem" class="px-4 pt-2 pb-1">
+      <div class="liquid-glass liquid-press rounded-3xl p-4 flex items-center gap-4 relative overflow-hidden cursor-pointer" @click="openHeroItem">
+        <div class="shrink-0 w-20 h-20 rounded-2xl overflow-hidden shadow-md border border-white/40 bg-secondary">
           <img v-if="heroCoverSrc" :src="heroCoverSrc" class="w-full h-full object-cover" />
           <div v-else class="w-full h-full flex items-center justify-center text-fg-muted">
             <span class="material-symbols text-3xl">auto_stories</span>
@@ -23,13 +23,13 @@
           <p class="font-serif text-base font-semibold text-fg leading-snug truncate">{{ heroTitle }}</p>
           <p class="text-xs text-fg-muted truncate mt-0.5">{{ heroAuthor }}</p>
           <div class="mt-2.5 flex items-center gap-2">
-            <div class="flex-1 h-1.5 rounded-full bg-secondary overflow-hidden">
+            <div class="flex-1 h-1.5 rounded-full bg-fg/10 overflow-hidden">
               <div class="h-full rounded-full bg-terracotta transition-all duration-300" :style="{ width: Math.max(4, Math.min(100, heroProgressPercent)) + '%' }"></div>
             </div>
             <span class="text-[11px] font-mono text-fg-muted shrink-0">{{ heroProgressPercent }}%</span>
           </div>
         </div>
-        <button type="button" class="shrink-0 h-11 w-11 rounded-full bg-terracotta text-white flex items-center justify-center shadow-md active:scale-95 transition-transform" @click.stop="playHeroItem" :aria-label="$strings.ButtonPlay">
+        <button type="button" class="liquid-press shrink-0 h-11 w-11 rounded-full bg-terracotta text-white flex items-center justify-center shadow-lg" @click.stop="playHeroItem" :aria-label="$strings.ButtonPlay">
           <span class="material-symbols fill text-2xl ml-0.5">play_arrow</span>
         </button>
       </div>
@@ -42,7 +42,7 @@
     </div>
 
     <div v-if="!shelves.length && !isLoading" class="absolute top-0 left-0 w-full h-full flex items-center justify-center px-6">
-      <div class="warm-card rounded-3xl p-8 max-w-sm w-full text-center">
+      <div class="liquid-glass rounded-3xl p-8 max-w-sm w-full text-center">
         <div class="h-14 w-14 mx-auto mb-4 rounded-2xl bg-terracotta-soft text-terracotta flex items-center justify-center">
           <span class="material-symbols text-3xl">auto_stories</span>
         </div>

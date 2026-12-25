@@ -1,15 +1,15 @@
 <template>
-  <div class="w-full h-full py-6">
-    <div class="flex items-center mb-2">
-      <h1 class="text-base font-semibold px-2">
+  <div class="w-full h-full overflow-y-auto glass-scroll-pad px-3">
+    <div class="flex items-center mb-3 px-1 gap-1.5">
+      <h1 class="font-serif text-xl font-semibold text-fg">
         {{ $strings.HeaderLocalFolders }}
       </h1>
-      <button type="button" class="material-symbols text-xl" @click.stop="showLocalFolderMoreInfo">info</button>
+      <button type="button" class="material-symbols text-lg text-fg-muted" @click.stop="showLocalFolderMoreInfo">info</button>
     </div>
 
-    <div v-if="!isIos" class="w-full max-w-full px-2 py-2">
+    <div v-if="!isIos" class="w-full max-w-full space-y-2.5">
       <template v-for="folder in localFolders">
-        <nuxt-link :to="`/localMedia/folders/${folder.id}`" :key="folder.id" class="flex items-center px-2 py-4 bg-primary rounded-md border-bg mb-1">
+        <nuxt-link :to="`/localMedia/folders/${folder.id}`" :key="folder.id" class="liquid-glass liquid-press flex items-center px-4 py-4 rounded-2xl">
           <span class="material-symbols fill text-xl text-yellow-400">folder</span>
           <p class="ml-2">{{ folder.name }}</p>
           <div class="flex-grow" />

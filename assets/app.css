@@ -206,3 +206,110 @@ Bookshelf Label
   text-decoration-color: rgba(184, 93, 59, 0.35);
   text-underline-offset: 2px;
 }
+
+/* =========================================================
+   WarmLeaf Liquid Glass System
+   ========================================================= */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.liquid-glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+.liquid-glass-dock {
+  background: var(--glass-bg-dock);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 18px 40px -12px rgba(41, 31, 24, 0.24), 0 0 0 0.5px var(--glass-edge);
+}
+
+.liquid-glass-pill {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 4px 12px -4px rgba(41, 31, 24, 0.12);
+}
+
+.liquid-glass-sheet {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(32px) saturate(185%);
+  -webkit-backdrop-filter: blur(32px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 -18px 48px -12px rgba(41, 31, 24, 0.24);
+}
+
+/* Tactile liquid press micro-interaction */
+.liquid-press {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, background-color 0.2s ease;
+}
+.liquid-press:active {
+  transform: scale(0.95);
+}
+
+/* Subtle floating warm refraction orbs behind glass surfaces */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(64px);
+}
+.ambient-orb-1 {
+  width: 280px;
+  height: 280px;
+  top: -70px;
+  right: -70px;
+  background: var(--orb-1);
+}
+.ambient-orb-2 {
+  width: 260px;
+  height: 260px;
+  bottom: 90px;
+  left: -80px;
+  background: var(--orb-2);
+}
+.ambient-orb-3 {
+  width: 220px;
+  height: 220px;
+  top: 42%;
+  right: -50px;
+  background: var(--orb-3);
+}
+
+/* Full-bleed scroll-under content area */
+#content {
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+}
+#content.playerOpen {
+  height: 100%;
+  min-height: 100%;
+  max-height: 100%;
+}
+
+/* Safe scroll padding inside pages so content never hides behind floating glass bars */
+.glass-scroll-pad {
+  padding-top: 72px;
+  padding-bottom: 104px;
+}
+.has-player .glass-scroll-pad {
+  padding-bottom: 184px;
+}

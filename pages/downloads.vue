@@ -1,7 +1,7 @@
 <template>
-  <div class="w-full h-full py-5 px-4 overflow-y-auto bg-bg">
+  <div class="w-full h-full px-4 overflow-y-auto bg-transparent glass-scroll-pad">
     <!-- Summary Banner -->
-    <div class="warm-card rounded-3xl p-5 mb-5 flex items-center justify-between">
+    <div class="liquid-glass rounded-3xl p-5 mb-5 flex items-center justify-between">
       <div>
         <p class="text-xs font-semibold uppercase tracking-wider text-fg-muted mb-1">{{ $strings.HeaderDownloads }}</p>
         <p class="font-serif text-2xl font-semibold text-fg">{{ localLibraryItems.length }} <span class="text-sm font-sans font-normal text-fg-muted">items</span></p>
@@ -15,7 +15,7 @@
     </div>
 
     <!-- Empty State -->
-    <div v-if="!localLibraryItems.length" class="warm-card rounded-3xl py-12 px-6 text-center text-fg-muted">
+    <div v-if="!localLibraryItems.length" class="liquid-glass rounded-3xl py-12 px-6 text-center text-fg-muted">
       <span class="material-symbols text-4xl opacity-40 mb-2 block">offline_pin</span>
       <p class="text-sm">{{ $strings.HeaderDownloads }} (0)</p>
     </div>

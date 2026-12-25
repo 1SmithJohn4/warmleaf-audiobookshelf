@@ -6,8 +6,9 @@
       </div>
     </template>
 
-    <div class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-center justify-center" @click="show = false">
-      <div ref="container" class="w-full overflow-x-hidden overflow-y-auto bg-primary rounded-3xl border border-border shadow-2xl p-2" style="max-height: 75%" @click.stop>
+    <div class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-end justify-center" @click="show = false">
+      <div ref="container" class="liquid-glass-sheet w-full overflow-x-hidden overflow-y-auto rounded-t-[32px] px-3 pt-3 pb-8" style="max-height: 76%" @click.stop>
+        <div class="w-10 h-1 rounded-full bg-fg/20 mx-auto mb-3"></div>
         <ul class="h-full w-full space-y-0.5" role="listbox" aria-labelledby="listbox-label">
           <template v-for="item in itemsToShow">
             <slot :name="item.value" :item="item" :selected="item.value === selected">

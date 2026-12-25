@@ -1,5 +1,5 @@
 <template>
-  <div class="w-full h-full px-4 py-8 overflow-y-auto">
+  <div class="w-full h-full px-4 overflow-y-auto glass-scroll-pad">
     <!-- Display settings -->
     <p class="uppercase text-xs font-semibold text-fg-muted mb-2">{{ $strings.HeaderUserInterfaceSettings }}</p>
     <div class="flex items-center py-3">
@@ -67,6 +67,13 @@
       </div>
       <p class="pl-4">{{ $strings.LabelAllowSeekingOnMediaControls }}</p>
     </div>
+    <div class="py-3 flex items-center cursor-pointer" @click.stop="showSkipModal = true">
+      <p class="pr-4 w-36">跳过片头 / 片尾</p>
+      <div>
+        <ui-text-input :value="skipSummaryText" readonly append-icon="chevron_right" style="width: 175px; max-width: 175px" />
+      </div>
+    </div>
+    <modals-skip-intro-outro-modal v-model="showSkipModal" @saved="loadSkipSummary" />
 
     <!-- Sleep timer settings -->
     <template v-if="!isiOS">
@@ -226,6 +233,12 @@ export default {
         androidAutoBrowseSeriesSequenceOrder: 'ASC'
       },
       theme: 'warm',
+      showSkipModal: false,
+      skipSettings: {
+        enabled: false,
+        introSeconds: 0,
+        outroSeconds: 0
+      },
       lockCurrentOrientation: false,
       settingInfo: {
         disableShakeToResetSleepTimer: {
@@ -365,6 +378,12 @@ export default {
     },
     jumpForwardOption() {
       return this.getJumpLabel(this.settings.jumpForwardTime)
+    },
+    skipSummaryText() {
+      if (!this.skipSettings.enabled || (!this.skipSettings.introSeconds && !this.skipSettings.outroSeconds)) {
+        return '未开启'
+      }
+      return `${this.skipSettings.introSeconds}s / ${this.skipSettings.outroSeconds}s`
     },
     jumpBackwardsOption() {
       return this.getJumpLabel(this.settings.jumpBackwardsTime)
@@ -676,9 +695,13 @@ export default {
       this.settings.androidAutoBrowseLimitForGrouping = deviceSettings.androidAutoBrowseLimitForGrouping
       this.settings.androidAutoBrowseSeriesSequenceOrder = deviceSettings.androidAutoBrowseSeriesSequenceOrder || 'ASC'
     },
+    async loadSkipSummary() {
+      this.skipSettings = await this.$localStore.getSkipSettings()
+    },
     async init() {
       this.loading = true
       this.theme = (await this.$localStore.getTheme()) || 'warm'
+      await this.loadSkipSummary()
       this.deviceData = await this.$db.getDeviceData()
       this.$store.commit('setDeviceData', this.deviceData)
       this.setDeviceSettings()

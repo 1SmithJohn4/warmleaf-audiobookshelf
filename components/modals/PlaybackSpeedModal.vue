@@ -6,9 +6,10 @@
       </div>
     </template>
 
-    <div class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-center justify-center" @click="show = false">
-      <div class="w-full overflow-x-hidden overflow-y-auto bg-primary rounded-3xl border border-border shadow-2xl p-4" style="max-height: 75%" @click.stop>
-        <div class="grid grid-cols-3 gap-2 mb-4" role="listbox" aria-labelledby="listbox-label">
+    <div class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-end justify-center" @click="show = false">
+      <div class="liquid-glass-sheet w-full overflow-x-hidden overflow-y-auto rounded-t-[32px] px-5 pt-3 pb-8" style="max-height: 76%" @click.stop>
+        <div class="w-10 h-1 rounded-full bg-fg/20 mx-auto mb-4"></div>
+        <div class="grid grid-cols-3 gap-2.5 mb-4" role="listbox" aria-labelledby="listbox-label">
           <button
             v-for="rate in rates"
             :key="rate"

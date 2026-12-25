@@ -5,8 +5,9 @@
         <p class="text-white font-serif font-semibold text-xl truncate">{{ $strings.LabelYourBookmarks }}</p>
       </div>
     </template>
-    <div class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-center justify-center" @click="show = false">
-      <div class="w-full rounded-3xl bg-primary border border-border shadow-2xl overflow-y-auto overflow-x-hidden relative mt-14" style="max-height: 78vh" @click.stop.prevent>
+    <div class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-end justify-center" @click="show = false">
+      <div class="liquid-glass-sheet w-full rounded-t-[32px] overflow-y-auto overflow-x-hidden relative pb-4" style="max-height: 78vh" @click.stop.prevent>
+        <div class="w-10 h-1 rounded-full bg-fg/20 mx-auto mt-3 mb-1"></div>
         <div class="w-full h-full p-5" v-if="showBookmarkTitleInput">
           <div class="flex mb-4 items-center">
             <button type="button" class="w-9 h-9 flex items-center justify-center rounded-full bg-secondary hover:bg-bg-hover cursor-pointer text-fg" @click.stop="showBookmarkTitleInput = false">
