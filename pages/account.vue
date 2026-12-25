@@ -1,14 +1,17 @@
 <template>
-  <div class="w-full h-full p-4">
-    <ui-text-input-with-label :value="serverAddress" :label="$strings.LabelHost" disabled class="my-2" />
+  <div class="w-full h-full px-4 overflow-y-auto glass-scroll-pad">
+    <div class="liquid-glass rounded-3xl p-5 space-y-3">
+      <ui-text-input-with-label :value="serverAddress" :label="$strings.LabelHost" disabled />
 
-    <ui-text-input-with-label :value="username" :label="$strings.LabelUsername" disabled class="my-2" />
+      <ui-text-input-with-label :value="username" :label="$strings.LabelUsername" disabled />
 
-    <div v-if="serverVersion" class="text-sm text-fg">
-      <p>Server version: v{{ serverVersion }}</p>
+      <div v-if="serverVersion" class="flex items-center justify-between px-1 pt-1 text-xs text-fg-muted">
+        <span>Server version</span>
+        <span class="font-mono font-semibold text-sage">v{{ serverVersion }}</span>
+      </div>
+
+      <ui-btn color="terracotta" class="flex items-center justify-center gap-2 w-full text-white rounded-2xl border-0 text-sm font-semibold h-11 mt-4" @click="logout">{{ $strings.ButtonSwitchServerUser }}<span class="material-symbols" style="font-size: 1.1rem">logout</span></ui-btn>
     </div>
-
-    <ui-btn color="primary flex items-center justify-between gap-2 ml-auto text-base mt-8" @click="logout">{{ $strings.ButtonSwitchServerUser }}<span class="material-symbols" style="font-size: 1.1rem">logout</span></ui-btn>
 
     <div class="flex justify-center items-center my-4 left-0 right-0 bottom-0 absolute p-4">
       <p class="text-sm text-fg">{{ $strings.MessageReportBugsAndContribute }} <a class="underline" href="https://github.com/advplyr/audiobookshelf-app" target="_blank">GitHub</a></p>

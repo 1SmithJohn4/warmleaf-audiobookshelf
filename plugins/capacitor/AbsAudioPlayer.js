@@ -159,6 +159,11 @@ class AbsAudioPlayerWeb extends WebPlugin {
   }
 
   // PluginMethod
+  setSkipIntroOutro({ enabled, introSeconds, outroSeconds }) {
+    this.skipIntroOutro = { enabled, introSeconds, outroSeconds }
+  }
+
+  // PluginMethod
   async getCurrentTime() {
     return {
       value: this.overallCurrentTime,

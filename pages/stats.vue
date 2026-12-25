@@ -1,9 +1,9 @@
 <template>
-  <div class="w-full h-full px-0 py-4 overflow-y-auto">
+  <div class="w-full h-full px-3 overflow-y-auto glass-scroll-pad">
     <!-- Year in review banner shown at the top in December and January -->
     <stats-year-in-review-banner v-if="showYearInReviewBanner" />
 
-    <h1 class="text-xl px-4">
+    <h1 class="font-serif text-xl font-semibold px-2 mb-3 text-fg">
       {{ $strings.HeaderYourStats }}
     </h1>
 

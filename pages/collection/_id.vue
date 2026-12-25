@@ -1,20 +1,20 @@
 <template>
   <div class="w-full h-full">
-    <div class="w-full h-full overflow-y-auto px-2 py-6 md:p-8">
+    <div class="w-full h-full overflow-y-auto px-3 md:p-8 glass-scroll-pad">
       <div class="w-full flex justify-center md:block sm:w-32 md:w-52" style="min-width: 240px">
-        <div class="relative" style="height: fit-content">
+        <div class="relative rounded-2xl overflow-hidden shadow-xl" style="height: fit-content">
           <covers-collection-cover :book-items="bookItems" :width="240" :height="120 * bookCoverAspectRatio" :book-cover-aspect-ratio="bookCoverAspectRatio" />
         </div>
       </div>
-      <div class="flex-grow py-6">
-        <div class="flex items-center px-2">
-          <h1 class="text-xl font-sans">
+      <div class="flex-grow py-5">
+        <div class="liquid-glass rounded-2xl flex items-center px-4 py-3 gap-2">
+          <h1 class="font-serif text-lg font-semibold text-fg truncate">
             {{ collectionName }}
           </h1>
           <div class="flex-grow" />
-          <ui-btn v-if="showPlayButton" color="success" :padding-x="4" :loading="playerIsStartingForThisMedia" small class="flex items-center justify-center mx-1 w-24" @click="playClick">
-            <span class="material-symbols text-2xl fill">{{ playerIsPlaying ? 'pause' : 'play_arrow' }}</span>
-            <span class="px-1 text-sm">{{ playerIsPlaying ? $strings.ButtonPause : $strings.ButtonPlay }}</span>
+          <ui-btn v-if="showPlayButton" color="terracotta" :padding-x="4" :loading="playerIsStartingForThisMedia" small class="flex items-center justify-center text-white rounded-xl border-0 shrink-0" @click="playClick">
+            <span class="material-symbols text-xl fill">{{ playerIsPlaying ? 'pause' : 'play_arrow' }}</span>
+            <span class="px-1 text-sm font-semibold">{{ playerIsPlaying ? $strings.ButtonPause : $strings.ButtonPlay }}</span>
           </ui-btn>
         </div>
 

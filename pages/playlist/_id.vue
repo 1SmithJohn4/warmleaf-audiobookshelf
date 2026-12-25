@@ -1,18 +1,20 @@
 <template>
   <div class="w-full h-full">
-    <div class="w-full h-full overflow-y-auto py-6 md:p-8">
+    <div class="w-full h-full overflow-y-auto px-3 md:p-8 glass-scroll-pad">
       <div class="w-full flex justify-center">
-        <covers-playlist-cover :items="playlistItems" :width="180" :height="180" />
+        <div class="rounded-2xl overflow-hidden shadow-xl">
+          <covers-playlist-cover :items="playlistItems" :width="180" :height="180" />
+        </div>
       </div>
-      <div class="flex-grow px-1 py-6">
-        <div class="flex items-center px-3">
-          <h1 class="text-xl font-sans">
+      <div class="flex-grow py-5">
+        <div class="liquid-glass rounded-2xl flex items-center px-4 py-3 gap-2">
+          <h1 class="font-serif text-lg font-semibold text-fg truncate">
             {{ playlistName }}
           </h1>
           <div class="flex-grow" />
-          <ui-btn v-if="showPlayButton" color="success" :padding-x="4" :loading="playerIsStartingForThisMedia" small class="flex items-center justify-center mx-1 w-24" @click="playClick">
-            <span class="material-symbols text-2xl fill">{{ playerIsPlaying ? 'pause' : 'play_arrow' }}</span>
-            <span class="px-1 text-sm">{{ playerIsPlaying ? $strings.ButtonPause : $strings.ButtonPlay }}</span>
+          <ui-btn v-if="showPlayButton" color="terracotta" :padding-x="4" :loading="playerIsStartingForThisMedia" small class="flex items-center justify-center text-white rounded-xl border-0 shrink-0" @click="playClick">
+            <span class="material-symbols text-xl fill">{{ playerIsPlaying ? 'pause' : 'play_arrow' }}</span>
+            <span class="px-1 text-sm font-semibold">{{ playerIsPlaying ? $strings.ButtonPause : $strings.ButtonPlay }}</span>
           </ui-btn>
         </div>
 

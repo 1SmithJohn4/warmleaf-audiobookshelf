@@ -391,6 +391,10 @@ export default {
     themeOptionItems() {
       return [
         {
+          text: '跟随系统（昼暖夜深）',
+          value: 'system'
+        },
+        {
           text: '温润书房 (Warm Study)',
           value: 'warm'
         },
@@ -559,7 +563,11 @@ export default {
       }
     },
     saveTheme(theme) {
-      document.documentElement.dataset.theme = theme
+      if (this.$applyWarmLeafTheme) {
+        this.$applyWarmLeafTheme(theme)
+      } else {
+        document.documentElement.dataset.theme = theme
+      }
       this.$localStore.setTheme(theme)
     },
     autoSleepTimerTimeUpdated(val) {
@@ -700,7 +708,7 @@ export default {
     },
     async init() {
       this.loading = true
-      this.theme = (await this.$localStore.getTheme()) || 'warm'
+      this.theme = (await this.$localStore.getTheme()) || 'system'
       await this.loadSkipSummary()
       this.deviceData = await this.$db.getDeviceData()
       this.$store.commit('setDeviceData', this.deviceData)

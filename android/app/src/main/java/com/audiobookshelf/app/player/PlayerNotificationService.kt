@@ -1024,6 +1024,85 @@ class PlayerNotificationService : MediaBrowserServiceCompat() {
     mediaProgressSyncer.currentPlaybackSession?.let { setMediaSessionConnectorCustomActions(it) }
   }
 
+  private var skipIntroOutroEnabled: Boolean = false
+  private var skipIntroSeconds: Int = 0
+  private var skipOutroSeconds: Int = 0
+  private var lastSkippedIntroKey: String? = null
+  private var lastSkippedOutroKey: String? = null
+  private val skipHandler = Handler(Looper.getMainLooper())
+  private val skipCheckRunnable = object : Runnable {
+    override fun run() {
+      try {
+        checkNativeSkipIntroOutro()
+      } catch (e: Exception) {
+        Log.e(tag, "checkNativeSkipIntroOutro error: ${e.message}")
+      }
+      if (skipIntroOutroEnabled && (skipIntroSeconds > 0 || skipOutroSeconds > 0)) {
+        skipHandler.postDelayed(this, 500L)
+      }
+    }
+  }
+
+  fun setSkipIntroOutro(enabled: Boolean, introSeconds: Int, outroSeconds: Int) {
+    skipIntroOutroEnabled = enabled
+    skipIntroSeconds = if (introSeconds > 0) introSeconds else 0
+    skipOutroSeconds = if (outroSeconds > 0) outroSeconds else 0
+    lastSkippedIntroKey = null
+    lastSkippedOutroKey = null
+    skipHandler.removeCallbacks(skipCheckRunnable)
+    if (skipIntroOutroEnabled && (skipIntroSeconds > 0 || skipOutroSeconds > 0)) {
+      skipHandler.postDelayed(skipCheckRunnable, 500L)
+    }
+    Log.d(tag, "setSkipIntroOutro: enabled=$skipIntroOutroEnabled intro=${skipIntroSeconds}s outro=${skipOutroSeconds}s")
+  }
+
+  private fun checkNativeSkipIntroOutro() {
+    if (!skipIntroOutroEnabled) return
+    if (!this::currentPlayer.isInitialized || !currentPlayer.isPlaying) return
+    val session = currentPlaybackSession ?: return
+    val introMs = skipIntroSeconds * 1000L
+    val outroMs = skipOutroSeconds * 1000L
+    if (introMs <= 0L && outroMs <= 0L) return
+
+    val posMs = getCurrentTime()
+    val chapter = getCurrentBookChapter()
+    val segStartMs = chapter?.startMs ?: 0L
+    val segEndMs = chapter?.endMs ?: (session.totalDurationMs)
+    if (segEndMs <= segStartMs) return
+
+    val segDurMs = segEndMs - segStartMs
+    if (segDurMs <= introMs + outroMs + 5000L) return
+
+    val segKey = "${session.id}_${chapter?.id ?: -1}"
+    val offsetMs = posMs - segStartMs
+    val remainingMs = segEndMs - posMs
+
+    if (introMs > 0L && offsetMs in 0L until (introMs - 600L) && lastSkippedIntroKey != segKey) {
+      lastSkippedIntroKey = segKey
+      Log.i(tag, "Native skip intro: seeking to ${segStartMs + introMs}ms")
+      seekPlayer(segStartMs + introMs)
+      return
+    }
+
+    if (outroMs > 0L && remainingMs in 1L..outroMs && lastSkippedOutroKey != segKey) {
+      lastSkippedOutroKey = segKey
+      val nextChapter = getNextBookChapter()
+      if (nextChapter != null) {
+        val nextStartMs = nextChapter.startMs
+        val nextDurMs = nextChapter.endMs - nextStartMs
+        val targetIntroMs = if (introMs > 0L && nextDurMs > introMs + outroMs + 5000L) introMs else 0L
+        if (targetIntroMs > 0L) {
+          lastSkippedIntroKey = "${session.id}_${nextChapter.id}"
+        }
+        Log.i(tag, "Native skip outro: jumping to next chapter ${nextStartMs + targetIntroMs}ms")
+        seekPlayer(nextStartMs + targetIntroMs)
+      } else {
+        Log.i(tag, "Native skip outro: pausing at end of book")
+        pause()
+      }
+    }
+  }
+
   fun closePlayback(calledOnError: Boolean? = false) {
     Log.d(tag, "closePlayback")
     val config = DeviceManager.serverConnectionConfig

@@ -178,6 +178,7 @@ export default {
       seekedTime: 0,
       seekLoading: false,
       touchStartY: 0,
+      touchStartX: 0,
       touchStartTime: 0,
       playerSettings: {
         useChapterTrack: false,
@@ -732,8 +733,9 @@ export default {
     touchstart(e) {
       if (!e.changedTouches || this.$store.state.globals.isModalOpen) return
       const touchPosY = e.changedTouches[0].pageY
-      // when minimized only listen to touchstart on the player
-      if (!this.showFullscreen && touchPosY < window.innerHeight - 120) return
+      const touchPosX = e.changedTouches[0].pageX
+      // when minimized listen across the floating mini-player capsule zone
+      if (!this.showFullscreen && touchPosY < window.innerHeight - 195) return
 
       // for ios
       if (!this.showFullscreen && e.pageX < 20) {
@@ -742,17 +744,21 @@ export default {
       }
 
       this.touchStartY = touchPosY
+      this.touchStartX = touchPosX
       this.touchStartTime = Date.now()
     },
     touchend(e) {
       if (!e.changedTouches) return
       const touchDuration = Date.now() - this.touchStartTime
       const touchEndY = e.changedTouches[0].pageY
+      const touchEndX = e.changedTouches[0].pageX
       const touchDistanceY = touchEndY - this.touchStartY
+      const touchDistanceX = touchEndX - (this.touchStartX || 0)
 
       // reset touch start data
       this.touchStartTime = 0
       this.touchStartY = 0
+      this.touchStartX = 0
 
       if (this.isDraggingCursor) {
         if (this.draggingCurrentTime !== this.currentTime) {
@@ -761,15 +767,25 @@ export default {
         this.isDraggingCursor = false
       } else {
         if (touchDuration > 1200) {
-          // console.log('touch too long', touchDuration)
           return
         }
         if (this.showFullscreen) {
-          // Touch start higher than touchend
-          if (touchDistanceY > 100) {
+          // Horizontal swipe to change chapter
+          if (Math.abs(touchDistanceX) > 95 && Math.abs(touchDistanceX) > Math.abs(touchDistanceY) * 1.6 && this.chapters.length && !this.playerSettings.lockUi) {
+            if (touchDistanceX < 0 && this.nextChapter) {
+              this.$hapticsImpact()
+              this.jumpNextChapter()
+            } else if (touchDistanceX > 0) {
+              this.$hapticsImpact()
+              this.jumpChapterStart()
+            }
+            return
+          }
+          // Vertical swipe down to collapse
+          if (touchDistanceY > 90) {
             this.collapseFullscreen()
           }
-        } else if (touchDistanceY < -100) {
+        } else if (touchDistanceY < -70) {
           this.expandToFullscreen()
         }
       }
@@ -883,10 +899,19 @@ export default {
         const itemSettings = await this.$localStore.getItemSkipSettings(this.skipItemKey)
         if (itemSettings) {
           this.skipSettings = { ...itemSettings }
-          return
+        } else {
+          this.skipSettings = { ...globalSettings }
         }
+      } else {
+        this.skipSettings = { ...globalSettings }
       }
-      this.skipSettings = { ...globalSettings }
+      if (AbsAudioPlayer.setSkipIntroOutro) {
+        AbsAudioPlayer.setSkipIntroOutro({
+          enabled: !!this.skipSettings.enabled,
+          introSeconds: Number(this.skipSettings.introSeconds) || 0,
+          outroSeconds: Number(this.skipSettings.outroSeconds) || 0
+        })
+      }
     },
     checkSkipIntroOutro() {
       if (!this.isPlaying || !this.skipSettings?.enabled || this.isDraggingCursor || this.seekLoading || this.isLoading) return

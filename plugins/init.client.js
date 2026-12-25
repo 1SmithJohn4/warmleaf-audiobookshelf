@@ -274,10 +274,38 @@ export default ({ store, app }, inject) => {
 
   inject('isValidVersion', isValidVersion)
 
-  // Set theme (default to warm study theme)
+  // Resolve theme ('system' switches between Warm Study by day and Walnut Dark by night)
+  const resolveTheme = (pref) => {
+    if (!pref || pref === 'system') {
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+      return prefersDark ? 'dark' : 'warm'
+    }
+    return pref
+  }
+  const applyTheme = (pref) => {
+    const resolved = resolveTheme(pref)
+    document.documentElement.dataset.theme = resolved
+    return resolved
+  }
+  inject('applyWarmLeafTheme', applyTheme)
+
+  let currentThemePref = 'system'
   app.$localStore?.getTheme()?.then((theme) => {
-    document.documentElement.dataset.theme = theme || 'warm'
+    currentThemePref = theme || 'system'
+    applyTheme(currentThemePref)
   })
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)')
+    const onSchemeChange = () => {
+      app.$localStore?.getTheme()?.then((theme) => {
+        if (!theme || theme === 'system') {
+          applyTheme('system')
+        }
+      })
+    }
+    if (mq.addEventListener) mq.addEventListener('change', onSchemeChange)
+    else if (mq.addListener) mq.addListener(onSchemeChange)
+  }
 
   // iOS Only
   //  backButton event does not work with iOS swipe navigation so use this workaround

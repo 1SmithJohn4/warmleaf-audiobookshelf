@@ -1,14 +1,14 @@
 <template>
-  <div class="w-full h-full py-4">
-    <div class="flex items-center mb-2 space-x-2 px-4">
-      <p class="text-lg font-bold">{{ $strings.ButtonLogs }}</p>
+  <div class="w-full h-full overflow-hidden flex flex-col glass-scroll-pad px-3">
+    <div class="liquid-glass rounded-2xl flex items-center mb-3 space-x-1 px-4 py-2 shrink-0">
+      <p class="font-serif text-base font-semibold text-fg">{{ $strings.ButtonLogs }}</p>
+      <div class="flex-grow"></div>
       <ui-icon-btn outlined borderless :icon="isCopied ? 'check' : 'content_copy'" @click="copyToClipboard" />
       <ui-icon-btn outlined borderless icon="share" @click="shareLogs" />
-      <div class="flex-grow"></div>
       <ui-icon-btn outlined borderless icon="more_vert" @click="showDialog = true" />
     </div>
 
-    <div class="w-full h-[calc(100%-40px)] overflow-y-auto relative" ref="logContainer">
+    <div class="liquid-glass rounded-2xl w-full flex-1 overflow-y-auto relative" ref="logContainer">
       <div v-if="!logs.length && !isLoading" class="flex items-center justify-center h-32 p-4">
         <p class="text-gray-400">{{ $strings.MessageNoLogs }}</p>
       </div>

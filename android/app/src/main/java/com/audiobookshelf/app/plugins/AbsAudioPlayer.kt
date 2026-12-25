@@ -367,6 +367,18 @@ class AbsAudioPlayer : Plugin() {
   }
 
   @PluginMethod
+  fun setSkipIntroOutro(call: PluginCall) {
+    val enabled: Boolean = call.getBoolean("enabled", false) == true
+    val introSeconds: Int = call.getInt("introSeconds", 0) ?: 0
+    val outroSeconds: Int = call.getInt("outroSeconds", 0) ?: 0
+
+    Handler(Looper.getMainLooper()).post {
+      playerNotificationService.setSkipIntroOutro(enabled, introSeconds, outroSeconds)
+      call.resolve()
+    }
+  }
+
+  @PluginMethod
   fun closePlayback(call: PluginCall) {
     Handler(Looper.getMainLooper()).post {
       playerNotificationService.closePlayback()

@@ -1,19 +1,21 @@
 <template>
-  <div class="w-full h-full py-6 px-2">
-    <div v-if="localLibraryItem" class="w-full h-full">
-      <div class="px-2 flex items-center mb-2">
-        <p class="text-base font-semibold truncate">{{ mediaMetadata.title }}</p>
+  <div class="w-full h-full overflow-y-auto px-3 glass-scroll-pad">
+    <div v-if="localLibraryItem" class="w-full">
+      <div class="liquid-glass rounded-2xl px-4 py-3 flex items-center mb-3 gap-2">
+        <p class="font-serif text-base font-semibold truncate text-fg">{{ mediaMetadata.title }}</p>
         <div class="flex-grow" />
 
-        <button v-if="audioTracks.length && !isPodcast" class="shadow-sm text-success flex items-center justify-center rounded-full mx-2" @click.stop="play">
-          <span class="material-symbols fill" style="font-size: 2rem">play_arrow</span>
+        <button v-if="audioTracks.length && !isPodcast" class="liquid-press h-10 w-10 rounded-full bg-terracotta text-white flex items-center justify-center shadow-md shrink-0" @click.stop="play">
+          <span class="material-symbols fill text-2xl ml-0.5">play_arrow</span>
         </button>
-        <span class="material-symbols text-2xl" @click="showItemDialog">more_vert</span>
+        <button type="button" class="liquid-press h-9 w-9 rounded-full flex items-center justify-center text-fg-muted hover:text-fg" @click="showItemDialog">
+          <span class="material-symbols text-2xl">more_vert</span>
+        </button>
       </div>
 
-      <p v-if="!isIos" class="px-2 text-sm mb-0.5 text-fg-muted">{{ $strings.LabelFolder }}: {{ folderName }}</p>
+      <p v-if="!isIos" class="px-2 text-xs mb-0.5 text-fg-muted">{{ $strings.LabelFolder }}: {{ folderName }}</p>
 
-      <p class="px-2 mb-4 text-xs text-fg-muted">{{ libraryItemId ? 'Linked to item on server ' + liServerAddress : 'Not linked to server item' }}</p>
+      <p class="px-2 mb-3 text-xs text-fg-muted">{{ libraryItemId ? 'Linked to item on server ' + liServerAddress : 'Not linked to server item' }}</p>
 
       <div class="w-full max-w-full media-item-container overflow-y-auto overflow-x-hidden relative pb-4" :class="{ 'media-order-changed': orderChanged }">
         <div v-if="!isPodcast && audioTracksCopy.length" class="w-full py-2">
