@@ -1,0 +1,208 @@
+@import './tailwind.css';
+@import './fonts.css';
+@import './defaultStyles.css';
+@import './absicons.css';
+@import './transitions.css';
+
+* {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+input,
+textarea {
+  -webkit-touch-callout: auto;
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
+.layout-wrapper {
+  height: calc(100vh - env(safe-area-inset-top));
+  min-height: calc(100vh - env(safe-area-inset-top));
+  max-height: calc(100vh - env(safe-area-inset-top));
+  margin-top: env(safe-area-inset-top);
+}
+
+#content {
+  height: calc(100% - 64px);
+  min-height: calc(100% - 64px);
+  max-height: calc(100% - 64px);
+}
+
+#content.playerOpen {
+  height: calc(100% - 184px);
+  min-height: calc(100% - 184px);
+  max-height: calc(100% - 184px);
+}
+
+#bookshelf {
+  height: calc(100% - 48px);
+  min-height: calc(100% - 48px);
+}
+
+.box-shadow-sm {
+  box-shadow: var(--shadow-warm-sm, 0 2px 10px -2px rgba(41, 31, 24, 0.08));
+}
+
+.box-shadow-md {
+  box-shadow: var(--shadow-warm-md, 0 10px 26px -8px rgba(41, 31, 24, 0.16));
+}
+
+.box-shadow-lg-up {
+  box-shadow: 0 -10px 28px -10px rgba(41, 31, 24, 0.16);
+}
+
+.box-shadow-xl {
+  box-shadow: var(--shadow-warm-lg, 0 22px 48px -14px rgba(41, 31, 24, 0.26));
+}
+
+.box-shadow-book {
+  box-shadow: 0 10px 22px -10px rgba(41, 31, 24, 0.28), 0 3px 8px -3px rgba(41, 31, 24, 0.14);
+}
+
+.box-shadow-progressbar {
+  box-shadow: 0 -1px 4px rgba(41, 31, 24, 0.18);
+}
+
+.shadow-height {
+  height: calc(100% - 4px);
+}
+
+/* Smooth warm minimal scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(122, 106, 94, 0.28);
+  border-radius: 9999px;
+}
+
+.bookshelfRow {
+  background-image: linear-gradient(180deg, rgba(241, 234, 223, 0.2) 0%, rgba(232, 222, 208, 0.65) 100%);
+}
+
+.bookshelfDivider {
+  background: linear-gradient(180deg, #b89878 0%, #8c6a4a 25%, #735337 100%);
+  box-shadow: 0 8px 18px -8px rgba(41, 31, 24, 0.35);
+}
+
+.altBookshelfDivider {
+  background: rgb(var(--color-border));
+}
+
+/*
+Bookshelf Label
+*/
+.categoryPlacard {
+  letter-spacing: 0.04em;
+}
+
+.shinyBlack {
+  background: #291f18;
+  border-color: rgba(243, 225, 216, 0.45);
+  border-style: solid;
+  color: #f8e8dc;
+}
+
+.altBookshelfLabel {
+  background: #291f18;
+  border-color: rgba(255, 255, 255, 0.25);
+  border-style: solid;
+  color: #ffffff;
+}
+
+.cover-bg {
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  top: -20px;
+  left: -20px;
+  background-size: 100% 100%;
+  background-position: center;
+  opacity: 0.9;
+  filter: blur(22px);
+}
+
+.episode-subtitle {
+  word-break: break-word;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  line-height: 16px;
+  max-height: 32px;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.line-clamp-4 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.tracksTable {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  border: 1px solid rgb(var(--color-border));
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.tracksTable tr:nth-child(even) {
+  background-color: rgb(var(--color-secondary) / 0.55);
+}
+
+.tracksTable tr {
+  background-color: rgb(var(--color-primary));
+}
+
+.tracksTable td {
+  padding: 10px 12px;
+  border-top: 1px solid rgb(var(--color-border) / 0.55);
+}
+
+.tracksTable th {
+  padding: 8px 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(var(--color-fg-muted));
+  background-color: rgb(var(--color-secondary));
+}
+
+/* Warm study editorial card helper */
+.warm-card {
+  background-color: rgb(var(--color-primary));
+  border: 1px solid rgb(var(--color-border) / 0.75);
+  box-shadow: var(--shadow-warm-sm);
+}
+
+/* Hide horizontal scrollbar on touch carousels while preserving scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Default-style warm terracotta links */
+.default-style a {
+  color: #b85d3b;
+  text-decoration: underline;
+  text-decoration-color: rgba(184, 93, 59, 0.35);
+  text-underline-offset: 2px;
+}
