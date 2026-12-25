@@ -29,8 +29,8 @@
             <span class="text-[11px] font-mono text-fg-muted shrink-0">{{ heroProgressPercent }}%</span>
           </div>
         </div>
-        <button type="button" class="liquid-press shrink-0 h-11 w-11 rounded-full bg-terracotta text-white flex items-center justify-center shadow-lg" @click.stop="playHeroItem" :aria-label="$strings.ButtonPlay">
-          <span class="material-symbols fill text-2xl ml-0.5">play_arrow</span>
+        <button type="button" class="liquid-press shrink-0 h-11 w-11 rounded-full bg-terracotta text-white flex items-center justify-center shadow-lg" @click.stop="playHeroItem" :aria-label="isHeroPlaying ? $strings.ButtonPause : $strings.ButtonPlay">
+          <span class="material-symbols fill text-2xl" :class="isHeroPlaying ? '' : 'ml-0.5'">{{ isHeroPlaying ? 'pause' : 'play_arrow' }}</span>
         </button>
       </div>
     </div>
@@ -68,6 +68,7 @@
 
 <script>
 import { Capacitor } from '@capacitor/core'
+import { AbsAudioPlayer } from '@/plugins/capacitor'
 
 export default {
   props: {},
@@ -180,6 +181,20 @@ export default {
       const prog = localProg || serverProg || this.heroItem.progress
       const pct = prog?.progress || 0
       return Math.round(pct * 100)
+    },
+    isHeroItemStreaming() {
+      if (!this.heroItem) return false
+      const episodeId = this.heroItem.recentEpisode?.id || null
+      const serverItemId = this.heroItem.isLocal ? this.heroItem.libraryItemId : this.heroItem.id
+      const serverEpId = this.heroItem.recentEpisode?.serverEpisodeId || episodeId
+      const localItemId = this.heroItem.localLibraryItem?.id || (this.heroItem.isLocal ? this.heroItem.id : null)
+      return (
+        this.$store.getters['getIsMediaStreaming'](serverItemId, serverEpId) ||
+        (localItemId ? this.$store.getters['getIsMediaStreaming'](localItemId, episodeId) : false)
+      )
+    },
+    isHeroPlaying() {
+      return this.isHeroItemStreaming && this.$store.state.playerIsPlaying
     }
   },
   methods: {
@@ -194,6 +209,10 @@ export default {
     async playHeroItem() {
       if (!this.heroItem) return
       await this.$hapticsImpact()
+      if (this.isHeroItemStreaming) {
+        AbsAudioPlayer.playPause()
+        return
+      }
       const episodeId = this.heroItem.recentEpisode?.id || null
       const isLocal = !!this.heroItem.isLocal
       this.$eventBus.$emit('play-item', {

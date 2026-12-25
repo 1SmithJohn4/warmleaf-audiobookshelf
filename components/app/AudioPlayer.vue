@@ -1085,8 +1085,11 @@ export default {
       this.windowWidth = window.innerWidth
       const coverHeight = this.fullscreenBookCoverWidth * this.bookCoverAspectRatio
       const coverImageWidthCollapsed = 46 / this.bookCoverAspectRatio
-      const titleAuthorLeftOffsetCollapsed = 30 + coverImageWidthCollapsed
-      const titleAuthorWidthCollapsed = this.windowWidth - 128 - titleAuthorLeftOffsetCollapsed - 10
+      const titleAuthorLeftOffsetCollapsed = 28 + coverImageWidthCollapsed + 10
+      const capsuleWidth = Math.min(this.windowWidth - 28, 448)
+      const capsuleLeft = (this.windowWidth - capsuleWidth) / 2
+      const controlsRightOffset = capsuleLeft + 14 + 126
+      const titleAuthorWidthCollapsed = Math.max(80, this.windowWidth - controlsRightOffset - titleAuthorLeftOffsetCollapsed - 12)
 
       document.documentElement.style.setProperty('--cover-image-width', this.fullscreenBookCoverWidth + 'px')
       document.documentElement.style.setProperty('--cover-image-height', coverHeight + 'px')
@@ -1160,7 +1163,7 @@ export default {
 }
 
 .playerContainer {
-  height: 92px;
+  height: 104px;
 }
 .mini-player-capsule {
   left: 14px;
@@ -1196,10 +1199,10 @@ export default {
 #playerTrack {
   transition: all 0.15s cubic-bezier(0.39, 0.575, 0.565, 1);
   transition-property: margin;
-  bottom: 10px;
+  bottom: 11px;
   max-width: 100%;
-  padding-left: 18px;
-  padding-right: 18px;
+  padding-left: 16px;
+  padding-right: 16px;
 }
 .fullscreen #playerTrack {
   bottom: unset;
@@ -1208,7 +1211,7 @@ export default {
 }
 
 .cover-wrapper {
-  bottom: max(120px, calc(env(safe-area-inset-bottom) + 112px));
+  bottom: max(130px, calc(env(safe-area-inset-bottom) + 122px));
   left: 28px;
   height: var(--cover-image-height-collapsed);
   width: var(--cover-image-width-collapsed);
@@ -1263,8 +1266,8 @@ export default {
   transform-origin: left bottom;
 
   width: var(--title-author-width-collapsed);
-  bottom: max(126px, calc(env(safe-area-inset-bottom) + 118px));
-  left: calc(var(--title-author-left-offset-collapsed) + 6px);
+  bottom: max(136px, calc(env(safe-area-inset-bottom) + 128px));
+  left: var(--title-author-left-offset-collapsed);
   text-align: left;
 }
 .title-author-texts .title-text {
@@ -1308,9 +1311,10 @@ export default {
 #playerControls {
   transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   transition-property: width, bottom;
-  width: 120px;
-  padding-right: 12px;
-  bottom: 36px;
+  width: 126px;
+  right: 14px;
+  padding-right: 0;
+  bottom: 46px;
 }
 #playerControls .jump-icon {
   transition: all 0.15s cubic-bezier(0.39, 0.575, 0.565, 1);
