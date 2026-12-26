@@ -1,5 +1,23 @@
 <template>
   <div class="w-full h-full px-4 overflow-y-auto glass-scroll-pad">
+    <div class="liquid-glass rounded-3xl p-5 mb-4 flex items-center gap-4">
+      <button type="button" class="liquid-press relative h-16 w-16 rounded-2xl text-white flex items-center justify-center font-serif text-2xl font-semibold shadow-md shrink-0 overflow-hidden" :style="avatarDataUrl ? {} : { backgroundColor: avatarColor }" @click="showEditProfileModal = true">
+        <img v-if="avatarDataUrl" :src="avatarDataUrl" alt="avatar" class="h-full w-full object-cover" />
+        <span v-else>{{ (displayName || 'U').charAt(0).toUpperCase() }}</span>
+        <div class="absolute inset-x-0 bottom-0 h-5 bg-black/40 flex items-center justify-center">
+          <span class="material-symbols text-white text-xs">photo_camera</span>
+        </div>
+      </button>
+      <div class="min-w-0 flex-1">
+        <p class="font-serif text-lg font-semibold text-fg truncate">{{ displayName }}</p>
+        <p v-if="displayName !== username" class="text-xs text-fg-muted truncate mt-0.5">服务器账号：{{ username }}</p>
+        <button type="button" class="liquid-press mt-2 px-3 py-1 rounded-full bg-fg/5 hover:bg-terracotta-soft text-xs font-medium text-fg hover:text-terracotta flex items-center gap-1 transition-colors" @click="showEditProfileModal = true">
+          <span class="material-symbols text-xs">edit</span>
+          <span>编辑头像与昵称</span>
+        </button>
+      </div>
+    </div>
+
     <div class="liquid-glass rounded-3xl p-5 space-y-3">
       <ui-text-input-with-label :value="serverAddress" :label="$strings.LabelHost" disabled />
 
@@ -12,6 +30,8 @@
 
       <ui-btn color="terracotta" class="flex items-center justify-center gap-2 w-full text-white rounded-2xl border-0 text-sm font-semibold h-11 mt-4" @click="logout">{{ $strings.ButtonSwitchServerUser }}<span class="material-symbols" style="font-size: 1.1rem">logout</span></ui-btn>
     </div>
+
+    <modals-edit-profile-modal v-model="showEditProfileModal" />
 
     <div class="flex justify-center items-center my-4 left-0 right-0 bottom-0 absolute p-4">
       <p class="text-sm text-fg">{{ $strings.MessageReportBugsAndContribute }} <a class="underline" href="https://github.com/advplyr/audiobookshelf-app" target="_blank">GitHub</a></p>
@@ -35,12 +55,23 @@ export default {
     return {}
   },
   data() {
-    return {}
+    return {
+      showEditProfileModal: false
+    }
   },
   computed: {
     username() {
       if (!this.user) return ''
       return this.user.username
+    },
+    displayName() {
+      return this.$store.getters['user/getDisplayName'] || this.username
+    },
+    avatarDataUrl() {
+      return this.$store.getters['user/getAvatarDataUrl']
+    },
+    avatarColor() {
+      return this.$store.getters['user/getAvatarColor']
     },
     user() {
       return this.$store.state.user.user

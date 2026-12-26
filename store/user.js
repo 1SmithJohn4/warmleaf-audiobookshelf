@@ -16,12 +16,20 @@ export const state = () => ({
     podcastEpisodesOrderBy: 'publishedAt',
     podcastEpisodesOrderDesc: null,
     podcastEpisodesFilterBy: 'incomplete'
+  },
+  localProfile: {
+    nickname: '',
+    avatarDataUrl: '',
+    avatarColor: ''
   }
 })
 
 export const getters = {
   getIsRoot: (state) => state.user && state.user.type === 'root',
   getIsAdminOrUp: (state) => state.user && (state.user.type === 'admin' || state.user.type === 'root'),
+  getDisplayName: (state) => (state.localProfile?.nickname || '').trim() || state.user?.username || '',
+  getAvatarDataUrl: (state) => state.localProfile?.avatarDataUrl || '',
+  getAvatarColor: (state) => state.localProfile?.avatarColor || '#B85D3B',
   getToken: (state) => {
     return state.accessToken || null
   },
@@ -232,6 +240,13 @@ export const mutations = {
   },
   setUser(state, user) {
     state.user = user
+  },
+  setLocalProfile(state, profile) {
+    state.localProfile = {
+      nickname: typeof profile?.nickname === 'string' ? profile.nickname : '',
+      avatarDataUrl: typeof profile?.avatarDataUrl === 'string' ? profile.avatarDataUrl : '',
+      avatarColor: typeof profile?.avatarColor === 'string' ? profile.avatarColor : ''
+    }
   },
   setAccessToken(state, accessToken) {
     state.accessToken = accessToken

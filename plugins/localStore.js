@@ -247,6 +247,37 @@ class LocalStorage {
       console.error('[LocalStorage] Failed to set hidden library ids', error)
     }
   }
+
+  async getUserProfile() {
+    try {
+      const obj = (await Preferences.get({ key: 'userProfile' })) || {}
+      if (!obj.value) return { nickname: '', avatarDataUrl: '', avatarColor: '' }
+      const parsed = JSON.parse(obj.value)
+      return {
+        nickname: typeof parsed?.nickname === 'string' ? parsed.nickname : '',
+        avatarDataUrl: typeof parsed?.avatarDataUrl === 'string' ? parsed.avatarDataUrl : '',
+        avatarColor: typeof parsed?.avatarColor === 'string' ? parsed.avatarColor : ''
+      }
+    } catch (error) {
+      console.error('[LocalStorage] Failed to get user profile', error)
+      return { nickname: '', avatarDataUrl: '', avatarColor: '' }
+    }
+  }
+
+  async setUserProfile(profile) {
+    try {
+      const clean = {
+        nickname: typeof profile?.nickname === 'string' ? profile.nickname.trim().slice(0, 24) : '',
+        avatarDataUrl: typeof profile?.avatarDataUrl === 'string' ? profile.avatarDataUrl : '',
+        avatarColor: typeof profile?.avatarColor === 'string' ? profile.avatarColor : ''
+      }
+      await Preferences.set({ key: 'userProfile', value: JSON.stringify(clean) })
+      return clean
+    } catch (error) {
+      console.error('[LocalStorage] Failed to set user profile', error)
+      return null
+    }
+  }
 }
 
 

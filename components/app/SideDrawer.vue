@@ -4,15 +4,19 @@
     <div class="liquid-glass-strong absolute top-0 right-0 w-72 h-full transform transition-transform duration-300 ease-out flex flex-col pointer-events-auto rounded-l-[32px]" :class="show ? '' : 'translate-x-72'" @click.stop>
       <!-- User header card -->
       <div class="px-5 pt-7 pb-5 border-b border-border/70">
-        <div v-if="user" class="flex items-center gap-3">
-          <div class="h-11 w-11 rounded-2xl bg-terracotta text-white flex items-center justify-center font-serif text-lg font-semibold shadow-sm shrink-0">
-            {{ (username || 'U').charAt(0).toUpperCase() }}
+        <button v-if="user" type="button" class="liquid-press w-full flex items-center gap-3 text-left group" @click="showEditProfileModal = true">
+          <div class="relative h-12 w-12 rounded-2xl text-white flex items-center justify-center font-serif text-lg font-semibold shadow-sm shrink-0 overflow-hidden" :style="avatarDataUrl ? {} : { backgroundColor: avatarColor }">
+            <img v-if="avatarDataUrl" :src="avatarDataUrl" alt="avatar" class="h-full w-full object-cover" />
+            <span v-else>{{ (displayName || 'U').charAt(0).toUpperCase() }}</span>
           </div>
-          <div class="min-w-0">
-            <p class="font-serif text-base font-semibold text-fg truncate">{{ username }}</p>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <p class="font-serif text-base font-semibold text-fg truncate">{{ displayName }}</p>
+              <span class="material-symbols text-xs text-fg-muted/70 group-hover:text-terracotta transition-colors">edit</span>
+            </div>
             <p v-if="serverConnectionConfig" class="text-xs text-fg-muted truncate mt-0.5">{{ serverConnectionConfig.name || serverConnectionConfig.address }}</p>
           </div>
-        </div>
+        </button>
         <div v-else class="flex items-center gap-3">
           <img src="/Logo.png" class="h-10 w-10 rounded-xl shadow-sm" />
           <div>
@@ -55,6 +59,8 @@
         </div>
       </div>
     </div>
+
+    <modals-edit-profile-modal v-model="showEditProfileModal" />
   </div>
 </template>
 
@@ -64,7 +70,8 @@ import TouchEvent from '@/objects/TouchEvent'
 export default {
   data() {
     return {
-      touchEvent: null
+      touchEvent: null,
+      showEditProfileModal: false
     }
   },
   watch: {
@@ -100,6 +107,15 @@ export default {
     },
     username() {
       return this.user?.username || ''
+    },
+    displayName() {
+      return this.$store.getters['user/getDisplayName'] || this.username
+    },
+    avatarDataUrl() {
+      return this.$store.getters['user/getAvatarDataUrl']
+    },
+    avatarColor() {
+      return this.$store.getters['user/getAvatarColor']
     },
     userIsAdminOrUp() {
       return this.$store.getters['user/getIsAdminOrUp']

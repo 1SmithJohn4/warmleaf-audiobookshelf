@@ -294,6 +294,9 @@ export default ({ store, app }, inject) => {
     currentThemePref = theme || 'system'
     applyTheme(currentThemePref)
   })
+  app.$localStore?.getUserProfile()?.then((profile) => {
+    if (profile) store.commit('user/setLocalProfile', profile)
+  })
   if (window.matchMedia) {
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
     const onSchemeChange = () => {
