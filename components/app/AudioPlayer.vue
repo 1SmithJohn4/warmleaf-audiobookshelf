@@ -21,11 +21,18 @@
         <span class="material-symbols text-2xl text-fg">more_vert</span>
       </button>
 
-      <!-- Playback method indicator (Direct/Local/Transcode) -->
-      <div class="top-5 absolute left-0 right-0 mx-auto flex justify-center pointer-events-none z-50">
-        <span class="liquid-glass-pill px-3.5 py-1.5 rounded-full text-fg-muted uppercase tracking-widest font-semibold" style="font-size: 10px">
-          {{ isDirectPlayMethod ? $strings.LabelPlaybackDirect : isLocalPlayMethod ? $strings.LabelPlaybackLocal : $strings.LabelPlaybackTranscode }}
-        </span>
+      <!-- Quick Skip Intro/Outro pill (replaces static Direct Play label) -->
+      <div class="top-4 absolute left-0 right-0 mx-auto flex justify-center pointer-events-none z-50 h-11 items-center">
+        <button
+          type="button"
+          class="liquid-glass-pill liquid-press pointer-events-auto px-3.5 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-medium transition-colors"
+          :class="hasActiveSkip ? 'text-terracotta' : 'text-fg-muted hover:text-fg'"
+          @click.stop="showSkipModal = true"
+        >
+          <span v-if="hasActiveSkip" class="inline-block w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+          <span v-else class="material-symbols text-sm">fast_forward</span>
+          <span>{{ skipPillLabel }}</span>
+        </button>
       </div>
     </div>
 
@@ -67,8 +74,8 @@
 
     <div id="playerContent" class="playerContainer z-20 absolute pointer-events-auto transition-all" :class="showFullscreen ? 'w-full bottom-0 left-0 right-0 p-2' : 'liquid-glass-dock mini-player-capsule'" @click="clickContainer">
       <!-- Top controls bar - fullscreen only: bookmarks, speed, sleep timer, chapters -->
-      <div v-if="showFullscreen" class="absolute bottom-4 left-0 right-0 w-full pb-3 pt-2 mx-auto px-6" style="max-width: 414px">
-        <div class="liquid-glass-dock flex items-center justify-between pointer-events-auto rounded-[24px] px-4 py-2">
+      <div v-if="showFullscreen" class="absolute bottom-3 left-0 right-0 w-full pb-2 pt-1 mx-auto px-6" style="max-width: 414px">
+        <div class="liquid-glass-dock flex items-center justify-between pointer-events-auto rounded-[24px] px-4 py-1.5">
           <button v-if="!isPodcast && serverLibraryItemId && socketConnected" type="button" class="liquid-press h-10 w-10 rounded-xl flex items-center justify-center hover:bg-secondary/60 transition-colors" :class="bookmarks.length ? 'text-terracotta' : 'text-fg-muted'" @click="$emit('showBookmarks')">
             <span class="material-symbols text-2xl" :class="{ fill: bookmarks.length }">bookmark</span>
           </button>
@@ -228,8 +235,18 @@ export default {
     skipItemKey() {
       return this.playbackSession?.libraryItemId || this.playbackSession?.localLibraryItem?.id || ''
     },
+    hasActiveSkip() {
+      return !!(this.skipSettings.enabled && (this.skipSettings.introSeconds || this.skipSettings.outroSeconds))
+    },
+    skipPillLabel() {
+      if (!this.hasActiveSkip) return '跳过片头片尾'
+      const parts = []
+      if (this.skipSettings.introSeconds) parts.push(`头${this.skipSettings.introSeconds}s`)
+      if (this.skipSettings.outroSeconds) parts.push(`尾${this.skipSettings.outroSeconds}s`)
+      return `跳过 ${parts.join('/')}`
+    },
     skipMenuLabel() {
-      if (!this.skipSettings.enabled || (!this.skipSettings.introSeconds && !this.skipSettings.outroSeconds)) {
+      if (!this.hasActiveSkip) {
         return '跳过片头/片尾（未开启）'
       }
       return `跳过片头 ${this.skipSettings.introSeconds}s / 片尾 ${this.skipSettings.outroSeconds}s`
@@ -1177,7 +1194,7 @@ export default {
   padding: 8px;
 }
 .fullscreen .playerContainer {
-  height: 200px;
+  height: 230px;
 }
 @media (orientation: landscape) {
   .fullscreen .playerContainer {
@@ -1243,7 +1260,7 @@ export default {
 }
 
 .total-track {
-  bottom: 215px;
+  bottom: 244px;
   left: 0;
   right: 0;
 }
@@ -1357,7 +1374,7 @@ export default {
   width: 100%;
   padding-left: 24px;
   padding-right: 24px;
-  bottom: 78px;
+  bottom: 94px;
   left: 0;
 }
 .fullscreen #playerControls .jump-icon {
