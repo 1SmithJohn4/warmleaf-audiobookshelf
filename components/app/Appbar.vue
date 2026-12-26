@@ -32,7 +32,10 @@
         </button>
 
         <button type="button" aria-label="Toggle side drawer" class="liquid-glass-pill liquid-press h-11 w-11 rounded-full flex items-center justify-center text-fg" @click="clickShowSideDrawer">
-          <span v-if="user" class="h-7 w-7 rounded-full bg-terracotta text-white flex items-center justify-center font-serif text-xs font-semibold">{{ (username || 'U').charAt(0).toUpperCase() }}</span>
+          <span v-if="user" class="h-8 w-8 rounded-full text-white flex items-center justify-center font-serif text-xs font-semibold overflow-hidden shadow-sm" :style="avatarDataUrl ? {} : { backgroundColor: avatarColor }">
+            <img v-if="avatarDataUrl" :src="avatarDataUrl" alt="avatar" class="h-full w-full object-cover" />
+            <span v-else>{{ (displayName || 'U').charAt(0).toUpperCase() }}</span>
+          </span>
           <span v-else class="material-symbols text-2xl leading-none">menu</span>
         </button>
       </div>
@@ -76,6 +79,15 @@ export default {
     },
     username() {
       return this.user?.username || 'err'
+    },
+    displayName() {
+      return this.$store.getters['user/getDisplayName'] || this.username
+    },
+    avatarDataUrl() {
+      return this.$store.getters['user/getAvatarDataUrl']
+    },
+    avatarColor() {
+      return this.$store.getters['user/getAvatarColor']
     },
     isCasting() {
       return this.$store.state.isCasting
