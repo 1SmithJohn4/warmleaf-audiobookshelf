@@ -1,43 +1,34 @@
 <template>
-  <modals-modal v-model="show" width="90%" height="100%">
+  <modals-modal v-model="show" max-width="100%" height="100%">
     <template #outer>
-      <div v-show="selected !== 'all'" class="absolute top-12 left-4 z-40">
-        <ui-btn class="text-lg border-yellow-400 border-opacity-40 h-10" :padding-y="0" @click="clearSelected">{{ $strings.ButtonClearFilter }}</ui-btn>
+      <div v-show="selected !== 'all'" class="absolute top-10 left-5 z-40">
+        <button type="button" class="liquid-glass-pill liquid-press px-4 h-10 rounded-full text-sm font-semibold text-terracotta" @click="clearSelected">{{ $strings.ButtonClearFilter }}</button>
       </div>
     </template>
-    <div class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-center justify-center" @click="show = false">
-      <div class="w-full overflow-x-hidden overflow-y-auto bg-primary rounded-lg border border-fg/20 mt-8" style="max-height: 75%" @click.stop>
-        <ul v-show="!sublist" class="h-full w-full" role="listbox" aria-labelledby="listbox-label">
+    <div class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-end justify-center" @click="show = false">
+      <div class="liquid-glass-sheet w-full overflow-x-hidden overflow-y-auto rounded-t-[32px] px-3 pt-3 pb-8" style="max-height: 76%" @click.stop>
+        <div class="w-10 h-1 rounded-full bg-fg/20 mx-auto mb-3"></div>
+        <ul v-show="!sublist" class="h-full w-full space-y-1" role="listbox" aria-labelledby="listbox-label">
           <template v-for="item in items">
-            <li :key="item.value" class="text-fg select-none relative py-4 pr-9 cursor-pointer" :class="item.value === selected ? 'bg-bg bg-opacity-50' : ''" role="option" @click="clickedOption(item)">
-              <div class="flex items-center justify-between">
-                <span class="font-normal ml-3 block truncate text-lg">{{ item.text }}</span>
-              </div>
-              <div v-if="item.sublist" class="absolute right-1 top-0 bottom-0 h-full flex items-center">
-                <span class="material-symbols text-2xl">arrow_right</span>
-              </div>
+            <li :key="item.value" class="liquid-press select-none relative py-3.5 px-4 rounded-2xl cursor-pointer flex items-center justify-between transition-colors" :class="item.value === selected ? 'bg-terracotta-soft text-terracotta font-semibold' : 'text-fg hover:bg-fg/5'" role="option" @click="clickedOption(item)">
+              <span class="block truncate text-sm">{{ item.text }}</span>
+              <span v-if="item.sublist" class="material-symbols text-xl text-fg-muted">chevron_right</span>
+              <span v-else-if="item.value === selected" class="material-symbols fill text-lg text-terracotta">check_circle</span>
             </li>
           </template>
         </ul>
-        <ul v-show="sublist" class="h-full w-full rounded-lg" role="listbox" aria-labelledby="listbox-label">
-          <li class="text-fg select-none relative py-3 pl-9 cursor-pointer" role="option" @click="sublist = null">
-            <div class="absolute left-1 top-0 bottom-0 h-full flex items-center">
-              <span class="material-symbols text-2xl">arrow_left</span>
-            </div>
-            <div class="flex items-center justify-between">
-              <span class="font-normal ml-3 block truncate text-lg">{{ $strings.ButtonBack }}</span>
-            </div>
+        <ul v-show="sublist" class="h-full w-full space-y-1" role="listbox" aria-labelledby="listbox-label">
+          <li class="liquid-press text-fg select-none relative py-3 px-3 rounded-2xl cursor-pointer flex items-center gap-2 bg-fg/5 mb-2" role="option" @click="sublist = null">
+            <span class="material-symbols text-xl">arrow_back</span>
+            <span class="font-medium block truncate text-sm">{{ $strings.ButtonBack }}</span>
           </li>
-          <li v-if="!sublistItems.length" class="text-gray-400 select-none relative px-2" role="option">
-            <div class="flex items-center justify-center">
-              <span class="font-normal block truncate py-5 text-lg">No {{ sublist }} items</span>
-            </div>
+          <li v-if="!sublistItems.length" class="text-fg-muted select-none relative px-2 py-8 text-center" role="option">
+            <span class="text-sm">No {{ sublist }} items</span>
           </li>
           <template v-for="item in sublistItems">
-            <li :key="item.value" class="text-fg select-none relative px-4 cursor-pointer" :class="`${sublist}.${item.value}` === selected ? 'bg-bg bg-opacity-50' : ''" role="option" @click="clickedSublistOption(item.value)">
-              <div class="flex items-center">
-                <span class="font-normal truncate py-3 text-base">{{ item.text }}</span>
-              </div>
+            <li :key="item.value" class="liquid-press select-none relative px-4 py-3 rounded-2xl cursor-pointer flex items-center justify-between transition-colors" :class="`${sublist}.${item.value}` === selected ? 'bg-terracotta-soft text-terracotta font-semibold' : 'text-fg hover:bg-fg/5'" role="option" @click="clickedSublistOption(item.value)">
+              <span class="truncate text-sm">{{ item.text }}</span>
+              <span v-if="`${sublist}.${item.value}` === selected" class="material-symbols fill text-lg text-terracotta">check_circle</span>
             </li>
           </template>
         </ul>

@@ -1,14 +1,13 @@
 <template>
-  <modals-modal v-model="show" width="90%">
-    <div class="w-full h-full bg-primary rounded-lg border border-fg/20">
-      <ul class="w-full rounded-lg text-base max-h-[70vh] overflow-y-auto overscroll-contain" role="listbox" aria-labelledby="listbox-label">
+  <modals-modal v-model="show" max-width="100%">
+    <div class="liquid-glass-sheet w-full rounded-t-[32px] px-3 pt-3 pb-8">
+      <div class="w-10 h-1 rounded-full bg-fg/20 mx-auto mb-3"></div>
+      <ul class="w-full space-y-1 text-base max-h-[70vh] overflow-y-auto overscroll-contain" role="listbox" aria-labelledby="listbox-label">
         <template v-for="item in items">
-          <li :key="item.value" class="text-fg select-none relative py-4 pr-9 cursor-pointer" :class="item.value === selected ? 'bg-bg bg-opacity-50' : ''" role="option" @click="clickedOption(item.value)">
-            <div class="flex items-center">
-              <span class="font-normal ml-3 block truncate text-lg">{{ item.text }}</span>
-            </div>
-            <span v-if="item.value === selected" class="text-yellow-300 absolute inset-y-0 right-0 flex items-center pr-4">
-              <span class="material-symbols text-3xl">{{ descending ? 'south' : 'north' }}</span>
+          <li :key="item.value" class="liquid-press select-none relative py-3.5 px-4 rounded-2xl cursor-pointer flex items-center justify-between transition-colors" :class="item.value === selected ? 'bg-terracotta-soft text-terracotta font-semibold' : 'text-fg hover:bg-fg/5'" role="option" @click="clickedOption(item.value)">
+            <span class="block truncate text-sm">{{ item.text }}</span>
+            <span v-if="item.value === selected" class="material-symbols text-xl text-terracotta">
+              {{ descending ? 'south' : 'north' }}
             </span>
           </li>
         </template>

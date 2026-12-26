@@ -7,43 +7,55 @@
     </template>
 
     <div
-      class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-center justify-center"
+      class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-end justify-center"
       @click="
         show = false
         manualTimerModal = false
       "
     >
-      <div class="w-full overflow-x-hidden overflow-y-auto bg-primary rounded-lg border border-white border-opacity-20" style="max-height: 75%" @click.stop>
-        <div v-if="manualTimerModal" class="p-4">
-          <div class="flex mb-4" @click="manualTimerModal = false">
-            <span class="material-symbols text-3xl">arrow_back</span>
-          </div>
-          <div class="flex my-2 justify-between">
-            <ui-btn @click="decreaseManualTimeout" class="w-9 h-9" :padding-x="0" small style="max-width: 36px"><span class="material-symbols">remove</span></ui-btn>
-            <p class="text-2xl font-mono text-center">{{ manualTimeoutMin }} min</p>
-            <ui-btn @click="increaseManualTimeout" class="w-9 h-9" :padding-x="0" small style="max-width: 36px"><span class="material-symbols">add</span></ui-btn>
-          </div>
-          <ui-btn @click="clickedOption(manualTimeoutMin)" class="w-full">{{ $strings.ButtonSetTimer }}</ui-btn>
+      <div class="liquid-glass-sheet w-full rounded-t-[32px] px-4 pt-3 pb-7 overflow-y-auto" style="max-height: 75%" @click.stop>
+        <div class="w-10 h-1 rounded-full bg-fg/20 mx-auto mb-3"></div>
+        <div class="flex items-center gap-2 px-2 pb-3 mb-2 border-b border-fg/10">
+          <button v-if="manualTimerModal" type="button" class="liquid-press h-8 w-8 rounded-full bg-fg/5 flex items-center justify-center text-fg" @click="manualTimerModal = false">
+            <span class="material-symbols text-lg">arrow_back</span>
+          </button>
+          <h2 class="font-serif text-base font-semibold text-fg">{{ $strings.HeaderSleepTimer }}</h2>
         </div>
-        <ul v-else class="h-full w-full" role="listbox" aria-labelledby="listbox-label">
-          <template v-for="timeout in timeouts">
-            <li :key="timeout" class="text-fg select-none relative py-4" role="option" @click="clickedOption(timeout)">
-              <div class="flex items-center justify-center">
-                <span class="font-normal block truncate text-lg">{{ timeout }} min</span>
-              </div>
-            </li>
-          </template>
-          <li class="text-fg select-none relative py-4" role="option" @click="clickedChapterOption">
-            <div class="flex items-center justify-center">
-              <span class="font-normal block truncate text-lg text-center">{{ $strings.LabelEndOfChapter }}</span>
-            </div>
-          </li>
-          <li class="text-fg select-none relative py-4" role="option" @click="manualTimerModal = true">
-            <div class="flex items-center justify-center">
-              <span class="font-normal block truncate text-lg text-center">{{ $strings.LabelCustomTime }}</span>
-            </div>
-          </li>
-        </ul>
+
+        <div v-if="manualTimerModal" class="px-2 py-2 space-y-4">
+          <div class="flex items-center justify-between bg-fg/5 rounded-2xl p-2">
+            <button type="button" class="liquid-press w-11 h-11 rounded-xl bg-primary border border-border/60 flex items-center justify-center text-fg" @click="decreaseManualTimeout">
+              <span class="material-symbols">remove</span>
+            </button>
+            <p class="text-2xl font-mono font-semibold text-fg">{{ manualTimeoutMin }} <span class="text-sm font-normal text-fg-muted">min</span></p>
+            <button type="button" class="liquid-press w-11 h-11 rounded-xl bg-primary border border-border/60 flex items-center justify-center text-fg" @click="increaseManualTimeout">
+              <span class="material-symbols">add</span>
+            </button>
+          </div>
+          <ui-btn color="accent" class="w-full" @click="clickedOption(manualTimeoutMin)">{{ $strings.ButtonSetTimer }}</ui-btn>
+        </div>
+
+        <div v-else class="space-y-1.5">
+          <div class="grid grid-cols-3 gap-2 mb-2">
+            <button
+              v-for="timeout in timeouts"
+              :key="timeout"
+              type="button"
+              class="liquid-press py-3 rounded-2xl bg-fg/5 hover:bg-terracotta-soft hover:text-terracotta text-fg font-mono text-sm font-medium transition-colors"
+              @click="clickedOption(timeout)"
+            >
+              {{ timeout }} min
+            </button>
+          </div>
+          <button type="button" class="liquid-press w-full py-3 px-4 rounded-2xl bg-fg/5 hover:bg-terracotta-soft hover:text-terracotta text-fg text-sm font-medium flex items-center justify-center gap-2 transition-colors" @click="clickedChapterOption">
+            <span class="material-symbols text-lg text-terracotta">bookmark_flag</span>
+            <span>{{ $strings.LabelEndOfChapter }}</span>
+          </button>
+          <button type="button" class="liquid-press w-full py-3 px-4 rounded-2xl bg-fg/5 hover:bg-terracotta-soft hover:text-terracotta text-fg text-sm font-medium flex items-center justify-center gap-2 transition-colors" @click="manualTimerModal = true">
+            <span class="material-symbols text-lg text-fg-muted">tune</span>
+            <span>{{ $strings.LabelCustomTime }}</span>
+          </button>
+        </div>
       </div>
     </div>
   </modals-modal>

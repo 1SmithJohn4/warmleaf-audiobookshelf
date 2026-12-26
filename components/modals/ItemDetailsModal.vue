@@ -6,13 +6,24 @@
       </div>
     </template>
 
-    <div class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-center justify-center" @click="show = false">
-      <div class="w-full overflow-x-hidden overflow-y-auto bg-primary rounded-lg border border-border p-2" style="max-height: 75%" @click.stop>
-        <p class="mb-2">{{ mediaMetadata.title }}</p>
+    <div class="w-full h-full overflow-hidden absolute top-0 left-0 flex items-end justify-center" @click="show = false">
+      <div class="liquid-glass-sheet w-full rounded-t-[32px] px-5 pt-3 pb-7 overflow-y-auto" style="max-height: 75%" @click.stop>
+        <div class="w-10 h-1 rounded-full bg-fg/20 mx-auto mb-3"></div>
+        <h2 class="font-serif text-base font-semibold text-fg pb-3 mb-3 border-b border-fg/10">{{ $strings.HeaderDetails }}</h2>
 
-        <div v-if="size" class="text-sm mb-2">{{ $strings.LabelSize }}: {{ $bytesPretty(size) }}</div>
+        <p class="font-serif text-base font-semibold text-fg mb-3">{{ mediaMetadata.title }}</p>
 
-        <p class="mb-1 text-xs text-fg">ID: {{ _libraryItem.id }}</p>
+        <div class="space-y-2.5 text-sm">
+          <div v-if="size" class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-fg/5">
+            <span class="text-fg-muted">{{ $strings.LabelSize }}</span>
+            <span class="font-mono text-fg font-medium">{{ $bytesPretty(size) }}</span>
+          </div>
+
+          <div class="px-3.5 py-2.5 rounded-2xl bg-fg/5">
+            <div class="text-xs text-fg-muted mb-1">ID</div>
+            <p class="text-xs font-mono text-fg break-all select-text">{{ _libraryItem.id }}</p>
+          </div>
+        </div>
       </div>
     </div>
   </modals-modal>

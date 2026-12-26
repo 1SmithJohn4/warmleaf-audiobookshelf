@@ -225,6 +225,28 @@ class LocalStorage {
       console.error('[LocalStorage] Failed to set item skip settings', error)
     }
   }
+
+  async getHiddenLibraryIds() {
+    try {
+      const obj = (await Preferences.get({ key: 'hiddenLibraryIds' })) || {}
+      if (!obj.value) return []
+      const parsed = JSON.parse(obj.value)
+      return Array.isArray(parsed) ? parsed : []
+    } catch (error) {
+      console.error('[LocalStorage] Failed to get hidden library ids', error)
+      return []
+    }
+  }
+
+  async setHiddenLibraryIds(ids) {
+    try {
+      const clean = Array.isArray(ids) ? [...new Set(ids)] : []
+      await Preferences.set({ key: 'hiddenLibraryIds', value: JSON.stringify(clean) })
+      console.log('[LocalStorage] Set hidden library ids', clean)
+    } catch (error) {
+      console.error('[LocalStorage] Failed to set hidden library ids', error)
+    }
+  }
 }
 
 
