@@ -41,7 +41,7 @@
       <div class="flex mb-1">
         <p class="font-mono tabular-nums text-fg-muted" style="font-size: 0.78rem">{{ currentTimePretty }}</p>
         <div class="flex-grow" />
-        <p class="font-mono tabular-nums text-fg-muted" style="font-size: 0.78rem">{{ totalTimeRemainingPretty }}</p>
+        <p class="font-mono tabular-nums text-fg-muted cursor-pointer select-none pointer-events-auto" style="font-size: 0.78rem" @click.stop="toggleEndTimestampMode">{{ totalEndTimePretty }}</p>
       </div>
       <div class="w-full">
         <div class="h-1 w-full bg-track/70 relative rounded-full overflow-hidden">
@@ -103,17 +103,17 @@
       <div id="playerControls" class="absolute right-0 bottom-0 mx-auto" style="max-width: 414px">
         <div class="flex items-center max-w-full" :class="playerSettings.lockUi ? 'justify-center' : 'justify-between'">
           <span v-show="showFullscreen && !playerSettings.lockUi" class="material-symbols next-icon text-fg-muted hover:text-fg cursor-pointer transition-colors" :class="showLoadingState ? 'opacity-25' : ''" @click.stop="jumpChapterStart">first_page</span>
-          <div v-show="!playerSettings.lockUi" class="jump-icon text-fg cursor-pointer flex flex-col items-center active:scale-95 transition-transform" :class="showLoadingState ? 'opacity-25' : 'opacity-85 hover:opacity-100'" @click.stop="jumpBackwards">
+          <div v-show="!playerSettings.lockUi" class="jump-icon w-12 text-fg cursor-pointer flex flex-col items-center active:scale-95 transition-transform" :class="showLoadingState ? 'opacity-25' : 'opacity-85 hover:opacity-100'" @click.stop="jumpBackwards">
             <span class="material-symbols text-3xl leading-none">replay</span>
-            <span v-if="showFullscreen" class="jump-label text-[10px] font-semibold leading-tight text-fg-muted">{{ jumpBackwardsLabel }}</span>
+            <span v-if="showFullscreen" class="jump-label text-[10px] font-semibold leading-tight text-fg-muted whitespace-nowrap">{{ jumpBackwardsLabel }}</span>
           </div>
           <div class="play-btn cursor-pointer shadow-lg flex items-center justify-center rounded-full bg-terracotta text-white mx-4 relative overflow-hidden active:scale-95 transition-transform" :class="{ 'animate-spin': seekLoading }" @mousedown.prevent @mouseup.prevent @click.stop="playPauseClick">
             <span v-if="!showLoadingState" class="material-symbols fill text-white">{{ seekLoading ? 'autorenew' : !isPlaying ? 'play_arrow' : 'pause' }}</span>
             <widgets-spinner-icon v-else class="h-8 w-8 text-white" />
           </div>
-          <div v-show="!playerSettings.lockUi" class="jump-icon text-fg cursor-pointer flex flex-col items-center active:scale-95 transition-transform" :class="showLoadingState ? 'opacity-25' : 'opacity-85 hover:opacity-100'" @click.stop="jumpForward">
-            <span class="material-symbols text-3xl leading-none">forward_media</span>
-            <span v-if="showFullscreen" class="jump-label text-[10px] font-semibold leading-tight text-fg-muted">{{ jumpForwardLabel }}</span>
+          <div v-show="!playerSettings.lockUi" class="jump-icon w-12 text-fg cursor-pointer flex flex-col items-center active:scale-95 transition-transform" :class="showLoadingState ? 'opacity-25' : 'opacity-85 hover:opacity-100'" @click.stop="jumpForward">
+            <span class="material-symbols text-3xl leading-none" style="transform: scaleX(-1)">replay</span>
+            <span v-if="showFullscreen" class="jump-label text-[10px] font-semibold leading-tight text-fg-muted whitespace-nowrap">{{ jumpForwardLabel }}</span>
           </div>
           <span v-show="showFullscreen && !playerSettings.lockUi" class="material-symbols next-icon text-fg-muted hover:text-fg cursor-pointer transition-colors" :class="nextChapter && !showLoadingState ? '' : 'opacity-25'" @click.stop="jumpNextChapter">last_page</span>
         </div>
@@ -124,7 +124,7 @@
         <div class="flex pointer-events-none mb-1">
           <p class="font-mono tabular-nums text-fg-muted" style="font-size: 0.78rem" ref="currentTimestamp">0:00</p>
           <div class="flex-grow" />
-          <p class="font-mono tabular-nums text-fg-muted" style="font-size: 0.78rem">{{ timeRemainingPretty }}</p>
+          <p class="font-mono tabular-nums text-fg-muted cursor-pointer select-none pointer-events-auto" style="font-size: 0.78rem" @click.stop="toggleEndTimestampMode">{{ endTimePretty }}</p>
         </div>
         <div ref="track" class="h-1.5 w-full bg-track/70 relative rounded-full overflow-visible" :class="{ 'animate-pulse': showLoadingState }" @click.stop>
           <div ref="readyTrack" class="h-full bg-track-buffered absolute top-0 left-0 rounded-full pointer-events-none" />
@@ -191,7 +191,8 @@ export default {
         useChapterTrack: false,
         useTotalTrack: true,
         scaleElapsedTimeBySpeed: true,
-        lockUi: false
+        lockUi: false,
+        showTotalDuration: true
       },
       isLoading: false,
       isCheckingServerProgress: false,
@@ -443,6 +444,21 @@ export default {
         return this.$secondsToTimestamp(this.timeRemaining * -1)
       }
       return '-' + this.$secondsToTimestamp(this.timeRemaining)
+    },
+    endTimePretty() {
+      if (!this.playerSettings.showTotalDuration) {
+        return this.timeRemainingPretty
+      }
+      const rawDuration = this.playerSettings.useChapterTrack && this.currentChapter ? this.currentChapterDuration : this.totalDuration
+      const duration = this.playerSettings.scaleElapsedTimeBySpeed ? rawDuration / this.currentPlaybackRate : rawDuration
+      return this.$secondsToTimestamp(Math.max(0, duration))
+    },
+    totalEndTimePretty() {
+      if (!this.playerSettings.showTotalDuration) {
+        return this.totalTimeRemainingPretty
+      }
+      const duration = this.playerSettings.scaleElapsedTimeBySpeed ? this.totalDuration / this.currentPlaybackRate : this.totalDuration
+      return this.$secondsToTimestamp(Math.max(0, duration))
     },
     sleepTimeRemainingPretty() {
       if (!this.sleepTimeRemaining) return '0s'
@@ -908,7 +924,13 @@ export default {
         this.playerSettings.useTotalTrack = !!savedPlayerSettings.useTotalTrack
         this.playerSettings.lockUi = !!savedPlayerSettings.lockUi
         this.playerSettings.scaleElapsedTimeBySpeed = !!savedPlayerSettings.scaleElapsedTimeBySpeed
+        this.playerSettings.showTotalDuration = savedPlayerSettings.showTotalDuration !== undefined ? !!savedPlayerSettings.showTotalDuration : true
       }
+    },
+    toggleEndTimestampMode() {
+      this.$hapticsImpact()
+      this.playerSettings.showTotalDuration = !this.playerSettings.showTotalDuration
+      this.savePlayerSettings()
     },
     async loadSkipSettings() {
       const globalSettings = await this.$localStore.getSkipSettings()
