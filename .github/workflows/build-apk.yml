@@ -71,6 +71,20 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x android/gradlew
 
+      - name: Sync Android version from tag
+        if: ${{ startsWith(github.ref, 'refs/tags/v') }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          VER="${TAG#v}"
+          IFS='.' read -r MAJOR MINOR PATCH <<< "${VER%%-*}"
+          MAJOR=${MAJOR:-1}
+          MINOR=${MINOR:-0}
+          PATCH=${PATCH:-0}
+          CODE=$((MAJOR * 10000 + MINOR * 100 + PATCH))
+          echo "Setting Android versionName=${VER}-warmleaf versionCode=${CODE}"
+          sed -i "s/versionCode [0-9]\+/versionCode ${CODE}/" android/app/build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"${VER}-warmleaf\"/" android/app/build.gradle
+
       - name: Build Debug APK
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_type == 'debug' }}
         run: ./android/gradlew assembleDebug -p android --no-daemon
@@ -79,8 +93,9 @@ jobs:
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_type == 'debug' }}
         working-directory: android/app/build/outputs/apk/debug
         run: |
+          VER="$(grep -oP 'versionName "\K[^"]+' "$GITHUB_WORKSPACE/android/app/build.gradle" | head -n 1)"
           build="$(date +%Y%m%d-%H%M%S)-$(git rev-parse --short HEAD)"
-          mv -v app-debug.apk "warmleaf-debug-${build}.apk"
+          mv -v app-debug.apk "warmleaf-${VER:-debug}-${build}.apk"
 
       - name: Upload Debug APK artifact
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.build_type == 'debug' }}

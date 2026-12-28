@@ -36,8 +36,8 @@ android {
     applicationId "com.warmleaf.app"
     minSdkVersion rootProject.ext.minSdkVersion
     targetSdkVersion rootProject.ext.targetSdkVersion
-    versionCode 123
-    versionName "1.0.0-warmleaf"
+    versionCode 10007
+    versionName "1.0.7-warmleaf"
     testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     manifestPlaceholders = [
       "appAuthRedirectScheme": "com.warmleaf.app"
