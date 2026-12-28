@@ -36,8 +36,8 @@ android {
     applicationId "com.warmleaf.app"
     minSdkVersion rootProject.ext.minSdkVersion
     targetSdkVersion rootProject.ext.targetSdkVersion
-    versionCode 10008
-    versionName "1.0.8-warmleaf"
+    versionCode 10009
+    versionName "1.0.9"
     testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     manifestPlaceholders = [
       "appAuthRedirectScheme": "com.warmleaf.app"
@@ -60,7 +60,6 @@ android {
     debug {
       signingConfig signingConfigs.debug
       applicationIdSuffix ".debug"
-      versionNameSuffix "-debug"
       minifyEnabled false
       proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
     }
