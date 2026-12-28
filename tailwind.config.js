@@ -35,9 +35,9 @@ module.exports = {
         none: 'none'
       },
       fontFamily: {
-        sans: ['Source Sans Pro', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', ...defaultTheme.fontFamily.sans],
-        serif: ['Georgia', 'Noto Serif SC', 'Songti SC', 'STSong', ...defaultTheme.fontFamily.serif],
-        mono: ['Ubuntu Mono', ...defaultTheme.fontFamily.mono]
+        sans: ['Inter', 'Source Sans Pro', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', ...defaultTheme.fontFamily.sans],
+        serif: ['Source Serif 4', 'Georgia', 'Noto Serif SC', 'Songti SC', 'STSong', ...defaultTheme.fontFamily.serif],
+        mono: ['JetBrains Mono', 'Ubuntu Mono', ...defaultTheme.fontFamily.mono]
       },
       fontSize: {
         '1.5xl': '1.375rem',

@@ -5,36 +5,57 @@
 @layer base {
   :root,
   html[data-theme='warm'] {
-    color: #291f18;
-    --color-bg: 248 244 237;
-    --color-bg-hover: 235 225 212;
-    --color-fg: 41 31 24;
-    --color-fg-muted: 122 106 94;
-    --color-primary: 255 253 249;
-    --color-secondary: 241 234 223;
-    --color-border: 221 210 195;
-    --color-bg-toggle: 234 225 212;
-    --color-bg-toggle-selected: 255 253 249;
-    --color-track-cursor: 184 93 59;
-    --color-track: 214 201 186;
-    --color-track-buffered: 196 179 160;
-    --gradient-item-page: linear-gradient(180deg, rgba(248, 244, 237, 0.35) 0%, rgba(248, 244, 237, 0.96) 55%, rgba(248, 244, 237, 1) 100%);
-    --gradient-audio-player: linear-gradient(180deg, rgba(248, 244, 237, 0.28) 0%, rgba(248, 244, 237, 0.86) 58%, rgba(248, 244, 237, 0.98) 100%);
-    --gradient-minimized-audio-player: linear-gradient(135deg, rgba(255, 253, 249, 0.92) 0%, rgba(250, 245, 238, 0.97) 60%, rgba(248, 244, 237, 0.99) 100%);
-    --shadow-warm-sm: 0 2px 10px -2px rgba(41, 31, 24, 0.08), 0 1px 3px rgba(41, 31, 24, 0.05);
-    --shadow-warm-md: 0 10px 26px -8px rgba(41, 31, 24, 0.16), 0 3px 8px -2px rgba(41, 31, 24, 0.07);
-    --shadow-warm-lg: 0 22px 48px -14px rgba(41, 31, 24, 0.26), 0 6px 18px -4px rgba(41, 31, 24, 0.1);
-    /* Liquid Glass tokens */
-    --glass-bg: rgba(255, 252, 246, 0.62);
-    --glass-bg-strong: rgba(255, 252, 247, 0.78);
-    --glass-bg-dock: rgba(255, 251, 244, 0.68);
-    --glass-border: rgba(255, 255, 255, 0.76);
-    --glass-edge: rgba(41, 31, 24, 0.09);
-    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(41, 31, 24, 0.05);
-    --glass-shadow: 0 14px 34px -12px rgba(41, 31, 24, 0.2), 0 4px 12px -4px rgba(41, 31, 24, 0.08);
-    --orb-1: rgba(209, 128, 92, 0.22);
-    --orb-2: rgba(114, 152, 128, 0.16);
-    --orb-3: rgba(224, 178, 120, 0.2);
+    color: #141413;
+    --color-bg: 250 249 245;
+    --color-bg-hover: 238 235 226;
+    --color-fg: 20 20 19;
+    --color-fg-muted: 94 93 89;
+    --color-primary: 255 255 253;
+    --color-secondary: 240 238 230;
+    --color-border: 229 226 216;
+    --color-bg-toggle: 238 235 226;
+    --color-bg-toggle-selected: 255 255 253;
+    --color-track-cursor: 217 119 87;
+    --color-track: 218 214 203;
+    --color-track-buffered: 196 190 176;
+    --gradient-item-page: linear-gradient(180deg, rgba(250, 249, 245, 0.32) 0%, rgba(250, 249, 245, 0.96) 55%, rgba(250, 249, 245, 1) 100%);
+    --gradient-audio-player: linear-gradient(180deg, rgba(250, 249, 245, 0.24) 0%, rgba(250, 249, 245, 0.88) 58%, rgba(250, 249, 245, 0.98) 100%);
+    --gradient-minimized-audio-player: linear-gradient(135deg, rgba(255, 255, 253, 0.94) 0%, rgba(250, 249, 245, 0.98) 100%);
+    --shadow-warm-sm: 0 2px 10px -2px rgba(20, 20, 19, 0.06), 0 1px 2px rgba(20, 20, 19, 0.04);
+    --shadow-warm-md: 0 10px 26px -8px rgba(20, 20, 19, 0.12), 0 3px 8px -2px rgba(20, 20, 19, 0.06);
+    --shadow-warm-lg: 0 22px 48px -14px rgba(20, 20, 19, 0.2), 0 6px 18px -4px rgba(20, 20, 19, 0.08);
+    /* Liquid Glass tokens (restrained chrome-only glass) */
+    --glass-bg: rgba(255, 255, 253, 0.66);
+    --glass-bg-strong: rgba(255, 255, 253, 0.82);
+    --glass-bg-dock: rgba(255, 254, 250, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.84);
+    --glass-edge: rgba(20, 20, 19, 0.08);
+    --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 0 -1px 0 rgba(20, 20, 19, 0.05);
+    --glass-shadow: 0 14px 32px -12px rgba(20, 20, 19, 0.16), 0 4px 12px -4px rgba(20, 20, 19, 0.06);
+    /* Restrained paper warmth orbs (anti-AI-slop) */
+    --orb-1: rgba(217, 119, 87, 0.08);
+    --orb-2: rgba(82, 121, 99, 0.06);
+    --orb-3: rgba(214, 186, 148, 0.08);
+    /* Physics spring curves (with linear() on Chromium/Android WebView 113+) */
+    --spring-snappy: cubic-bezier(0.34, 1.38, 0.64, 1);
+    --spring-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @supports (transition-timing-function: linear(0, 1)) {
+    :root,
+    html[data-theme] {
+      --spring-snappy: linear(
+        0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%,
+        1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%,
+        1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%,
+        0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1
+      );
+      --spring-smooth: linear(
+        0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%,
+        0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%,
+        1.015 55%, 1.017 63.9%, 1.001
+      );
+    }
   }
 
   html[data-theme='dark'] {
@@ -48,7 +69,7 @@
     --color-border: 69 57 49;
     --color-bg-toggle: 38 31 27;
     --color-bg-toggle-selected: 62 51 44;
-    --color-track-cursor: 214 125 89;
+    --color-track-cursor: 217 119 87;
     --color-track: 78 65 56;
     --color-track-buffered: 112 94 82;
     --gradient-item-page: linear-gradient(180deg, rgba(28, 23, 20, 0.35) 0%, rgba(28, 23, 20, 0.96) 60%, rgba(28, 23, 20, 1) 100%);
@@ -64,9 +85,9 @@
     --glass-edge: rgba(0, 0, 0, 0.38);
     --glass-highlight: inset 0 1px 0 rgba(255, 244, 232, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.32);
     --glass-shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.62);
-    --orb-1: rgba(209, 118, 82, 0.18);
-    --orb-2: rgba(94, 134, 110, 0.14);
-    --orb-3: rgba(196, 148, 88, 0.14);
+    --orb-1: rgba(217, 119, 87, 0.08);
+    --orb-2: rgba(94, 134, 110, 0.06);
+    --orb-3: rgba(196, 148, 88, 0.06);
   }
 
   html[data-theme='black'] {

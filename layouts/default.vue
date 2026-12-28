@@ -7,6 +7,17 @@
       <div class="ambient-orb ambient-orb-3"></div>
     </div>
 
+    <!-- Lightweight SVG edge-refraction lens for Chromium Liquid Glass chrome -->
+    <svg aria-hidden="true" width="0" height="0" style="position: fixed; pointer-events: none; overflow: hidden">
+      <defs>
+        <filter id="warmleaf-glass-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.014 0.014" numOctaves="1" seed="3" result="noise" />
+          <feGaussianBlur in="noise" stdDeviation="2.2" result="softNoise" />
+          <feDisplacementMap in="SourceGraphic" in2="softNoise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
     <app-appbar />
     <div id="content" class="overflow-hidden relative z-10" :class="isPlayerOpen ? 'playerOpen' : ''">
       <Nuxt :key="currentLang" />
